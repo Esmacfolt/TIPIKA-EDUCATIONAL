@@ -1,0 +1,762 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #b0aed5;
+    min-height: 100vh;
+}
+
+/* TOPBAR */
+.topbar-reto {
+    height: 90px;
+    background: #6459e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 36px;
+}
+
+.logo-zona img {
+    height: 60px;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    padding-bottom: 6px;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #e0fe52;
+}
+
+.activo {
+    color: #e0fe52;
+    border-bottom: 4px solid #e0fe52;
+}
+
+.usuario-zona {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.racha {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor-reto {
+    width: 100%;
+    padding: 20px 64px 52px 0;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* =========================================================
+   VISTA 1: DISEÑO EN 2 COLUMNAS A PANTALLA COMPLETA
+   ========================================================= */
+.vista-resumen {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(480px, 0.96fr) minmax(560px, 1.14fr);
+    gap: 56px;
+    align-items: start;
+}
+
+/* COLUMNA IZQUIERDA */
+.columna-izquierda {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* PÍLDORA MORADA SUPERIOR IZQUIERDA */
+.cabecera-retos {
+    background: #726ae5;
+    width: fit-content;
+    min-width: 560px;
+    max-width: 100%;
+    padding: 18px 64px 20px 64px;
+    border-radius: 0 68px 68px 0;
+    margin-top: 2px;
+}
+
+.cabecera-retos h1 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.cabecera-retos p {
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.zona-cards-izquierda {
+    padding-left: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* TARJETA: RETO DE HOY */
+.card-reto-hoy {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 24px 32px 26px;
+    box-shadow: 12px 12px 0px rgba(48, 108, 165, 0.58);
+}
+
+.cabecera-reto-hoy {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.card-reto-hoy h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #5e54eb;
+}
+
+.etiqueta-dia {
+    background: #eceaff;
+    color: #5e54eb;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.descripcion-reto {
+    font-size: 17px;
+    color: #0f172a;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+.pills-reto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pill-coral {
+    background: #ff5757;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+/* TARJETA: CALENDARIO */
+.card-calendario {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 34px;
+    padding: 22px 32px 26px;
+    box-shadow: 12px 12px 0px rgba(72, 68, 118, 0.34);
+    text-align: center;
+}
+
+.card-calendario h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #5e54eb;
+    margin-bottom: 14px;
+}
+
+.calendario-caja {
+    background: #d8d8dd;
+    border-radius: 16px;
+    padding: 14px 16px 16px;
+}
+
+.calendario-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.calendario-semana span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.calendario-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px 4px;
+    align-items: center;
+    justify-items: center;
+}
+
+.dia-calendario {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    position: relative;
+    user-select: none;
+}
+
+.dia-calendario.vacio {
+    visibility: hidden;
+}
+
+.dia-calendario.completado {
+    background: #ecf9b4;
+    color: #0f172a;
+    font-weight: 700;
+    border: 2px solid #b8d800;
+}
+
+.dia-calendario.hoy {
+    background: #1d6ec2;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px #ffffff, 0 2px 6px rgba(29, 110, 194, 0.35);
+}
+
+/* COLUMNA DERECHA */
+.columna-derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 10px;
+}
+
+/* TARJETA: DESAFÍO DEL DÍA */
+.card-desafio {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 36px;
+    padding: 28px 42px 24px;
+    box-shadow: 12px 12px 0px rgba(72, 68, 118, 0.36);
+}
+
+.card-desafio h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #5e54eb;
+    margin-bottom: 18px;
+}
+
+.caja-recompensa {
+    background: #ecf9b4;
+    border-radius: 20px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.icono-trofeo {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #dffb3a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.texto-recompensa {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.texto-recompensa strong {
+    font-size: 21px;
+    color: #0f172a;
+}
+
+.texto-recompensa span {
+    font-size: 15px;
+    color: #1e293b;
+}
+
+.banner-completado {
+    background: #dff1ab;
+    border: 2px solid #afcf09;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 18px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.zona-boton-empezar {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-empezar {
+    background: #5850e6;
+    color: #ffffff;
+    border: none;
+    border-radius: 22px;
+    padding: 15px 46px;
+    font-size: 21px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-empezar:hover {
+    transform: scale(1.03);
+    background: #4b43d6;
+}
+
+.triangulo-play {
+    color: #e0fe52;
+    font-size: 22px;
+}
+
+.selector-prueba {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed #cbd5e1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.selector-prueba select {
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    color: #1e293b;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+/* TARJETA: ÚLTIMOS 7 DÍAS */
+.card-ultimos-dias {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 36px;
+    padding: 24px 42px 28px;
+    box-shadow: 12px 12px 0px rgba(72, 68, 118, 0.36);
+}
+
+.card-ultimos-dias h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 16px;
+}
+
+.lista-ultimos-dias {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fila-dia-historial {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 10px;
+    border-radius: 16px;
+    transition: background 0.2s;
+}
+
+.fila-dia-historial:hover {
+    background: #f8fafc;
+}
+
+.info-dia-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.circulo-estado-dia {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.circulo-estado-dia.pendiente {
+    background: #e5e7eb;
+    color: #1e293b;
+}
+
+.circulo-estado-dia.completado {
+    background: #ecf9b4;
+    color: #b7db00;
+}
+
+.textos-dia-historial {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nombre-dia-historial {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.fecha-dia-historial {
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.estado-dia-texto {
+    font-size: 19px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.estado-dia-texto.pendiente {
+    color: #0077cc;
+}
+
+.estado-dia-texto.completado {
+    color: #b8dc00;
+}
+
+/* =========================================================
+   VISTA 2: EJERCICIOS INTERACTIVOS
+   ========================================================= */
+.vista-juego {
+    width: 92%;
+    max-width: 1280px;
+    margin: 12px auto 0;
+    padding-left: 64px;
+}
+
+.barra-superior-juego {
+    margin: 10px auto 36px;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.btn-volver {
+    width: 70px;
+    height: 70px;
+    border: none;
+    border-radius: 50%;
+    background: #dffb3a;
+    font-size: 35px;
+    cursor: pointer;
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+.btn-volver:hover {
+    transform: scale(1.08);
+}
+
+.progreso-juego {
+    flex: 1;
+}
+
+.cabecera-progreso {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.temporizador {
+    background: white;
+    color: #5e54eb;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 20px;
+}
+
+.barra-progreso {
+    height: 22px;
+    background: #e8e8e8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#barraInternaReto {
+    height: 100%;
+    width: 0%;
+    background: #5e54eb;
+    transition: 0.4s;
+}
+
+.contenedor-ejercicio {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.tarjeta-ejercicio {
+    width: 700px;
+    background: #f5f5f5;
+    border-radius: 40px;
+    padding: 36px 40px;
+    box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.badge-modulo-pregunta {
+    display: inline-block;
+    background: #ff5757;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.tarjeta-ejercicio h2 {
+    color: #6459e8;
+    margin-bottom: 24px;
+}
+
+.tarjeta-ejercicio h3 {
+    font-size: 32px;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.opcion {
+    width: 100%;
+    padding: 24px;
+    margin-bottom: 18px;
+    border: none;
+    border-radius: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.opcion:hover {
+    transform: translateY(-4px);
+}
+
+.seleccionada {
+    border: 4px solid #6459e8;
+    background: #ece8ff;
+}
+
+.correcta {
+    background: #dff1ab;
+    border: 3px solid #afcf09;
+    animation: rebote 0.45s ease;
+}
+
+.incorrecta {
+    background: #f5c0c0;
+    border: 3px solid #ff5757;
+    animation: temblor 0.4s ease;
+}
+
+.panel-resultado {
+    width: 420px;
+    background: #ececf4;
+    border-radius: 30px;
+    padding: 35px;
+    animation: aparecer 0.3s ease;
+}
+
+.panel-resultado.correcto {
+    border-left: 8px solid #afcf09;
+}
+
+.panel-resultado.error {
+    border-left: 8px solid #ff5757;
+}
+
+.panel-resultado h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.panel-resultado p {
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.acciones-juego {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 36px;
+}
+
+.acciones-juego button {
+    border: none;
+    padding: 18px 50px;
+    font-size: 24px;
+    border-radius: 40px;
+    cursor: pointer;
+    background: #dffb3a;
+    transition: 0.3s;
+}
+
+.acciones-juego button:hover {
+    transform: scale(1.05);
+}
+
+.acciones-juego button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes rebote {
+    50% { transform: scale(1.06); }
+}
+
+@keyframes temblor {
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1120px) {
+    .contenedor-reto {
+        padding: 20px 24px 48px 0;
+    }
+
+    .vista-resumen {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .zona-cards-izquierda {
+        padding-left: 24px;
+    }
+
+    .columna-derecha {
+        padding-left: 24px;
+        padding-top: 0;
+    }
+
+    .vista-juego {
+        padding-left: 24px;
+    }
+}
+
+@media (max-width: 720px) {
+    .cabecera-retos {
+        min-width: 0;
+        width: calc(100% - 16px);
+        padding: 18px 32px 18px 24px;
+    }
+
+    .cabecera-retos h1 {
+        font-size: 28px;
+    }
+
+    .card-desafio,
+    .card-ultimos-dias,
+    .card-reto-hoy,
+    .card-calendario {
+        padding: 22px 20px;
+    }
+
+    .fila-dia-historial {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .estado-dia-texto {
+        padding-left: 62px;
+    }
+
+    .contenedor-ejercicio {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .tarjeta-ejercicio,
+    .panel-resultado {
+        width: 100%;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+}

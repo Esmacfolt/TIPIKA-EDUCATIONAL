@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TIPIKA - Inicio</title>
+    <link rel="icon" type="image/png" href="PESTANA T.png">
+    <link rel="shortcut icon" type="image/png" href="PESTANA T.png">
+    <link rel="apple-touch-icon" href="PESTANA T.png">
+    <link rel="stylesheet" href="logros.css">
+    <script defer src="logros.js"></script>
+
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="racha.css">
+    <script defer src="racha.js"></script>
+    <script defer src="inicio.js"></script>
+
+    <link rel="stylesheet" href="animaciones_botones.css">
+    <script defer src="animaciones_botones.js"></script>
+
+</head>
+
+<body>
+
+<header class="topbar-inicio">
+
+    <div class="logo-zona">
+        <img
+            src="TIPIKA SUPERIOR IZQUIERDA.png"
+            alt="TIPIKA">
+    </div>
+
+    <nav>
+
+        <a href="inicio.html" class="activo">Inicio</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="reto_diario.html">Reto diario</a>
+        <a href="logros.html">Logros</a>
+
+    </nav>
+
+    <div class="usuario-zona">
+
+        <div class="racha-wrapper" id="rachaWrapper">
+            <button type="button" class="racha" id="rachaUsuario" aria-label="Ver progreso de racha diaria">
+                <img src="LOGO_RACHA.png" alt="Fuego de racha" class="icono-racha-btn">
+                <span class="texto-racha-btn">0 / D</span>
+            </button>
+            <div class="popover-racha" id="popoverRacha" role="tooltip"></div>
+        </div>
+
+        <a href="cuenta.html" class="avatar" title="Mi cuenta" aria-label="Ir a mi cuenta">
+            👤
+        </a>
+
+    </div>
+
+</header>
+
+<main class="contenedor-principal">
+
+    <section class="panel-izquierdo">
+
+        <div class="banner-superior-izq">
+            <div class="texto-banner">
+
+                <h1>
+                    Domina la ortografía literal
+                </h1>
+
+                <p>
+                    Practicá B/V, C/S/Z, G/J y H
+                    para mejorar tu escritura.
+                </p>
+
+            </div>
+
+            <img
+                src="NIÑOS.JPG"
+                alt="NIÑOS.jpg"
+                class="imagen-banner">
+
+            <h2>
+                Aprende, comprende y diviértete
+                en compañía de tus amigos
+            </h2>
+        </div>
+
+        <div class="panel-izquierdo-widgets">
+
+            <!-- TARJETA 1: PALABRAS ALEATORIAS PARA VER CÓMO SE ESCRIBEN -->
+            <div class="card-izquierda-palabra">
+                <div class="widget-cabecera">
+                    <div class="widget-titulo-grupo">
+                        <span class="widget-titulo">✍️ ¿Cómo se escribe?</span>
+                        <span class="badge-modulo-palabra" id="palabraModuloBadge">B / V</span>
+                    </div>
+                    <button type="button" class="btn-cambiar-widget" id="btnCambiarPalabra" title="Mostrar otra palabra aleatoria">
+                        Otra palabra ↻
+                    </button>
+                </div>
+
+                <div class="palabra-destacada-box">
+                    <span class="palabra-escritura" id="palabraDestacadaTexto">
+                        a<span class="letra-clave">b</span>sor<span class="letra-clave">b</span>er
+                    </span>
+                </div>
+
+                <p class="palabra-pista" id="palabraPistaTexto">
+                    Se escribe con <strong>b</strong> en ambas sílabas (no confundir con <em>absolver</em>).
+                </p>
+            </div>
+
+            <!-- TARJETA 2: MENSAJES DE MOTIVACIÓN -->
+            <div class="card-izquierda-motivacion">
+                <div class="widget-cabecera">
+                    <span class="widget-titulo">🌟 Motivación del día</span>
+                    <button type="button" class="btn-cambiar-widget" id="btnCambiarMotivacion" title="Ver otro mensaje de motivación">
+                        Otro mensaje ↻
+                    </button>
+                </div>
+
+                <p class="motivacion-frase" id="motivacionTexto">
+                    «Cada palabra que aprendes a escribir bien es una herramienta más para expresar tus grandes ideas.»
+                </p>
+
+                <span class="motivacion-subtitulo" id="motivacionSubtitulo">
+                    🚀 Sigue practicando a tu ritmo, ¡lo estás haciendo genial!
+                </span>
+            </div>
+
+            <!-- TARJETA 3: CÁPSULA ORTOGRÁFICA INTERACTIVA -->
+            <div class="card-izquierda-tip">
+                <div class="widget-cabecera">
+                    <span class="badge-tip-modulo" id="tipModuloBadge">💡 Regla B / V</span>
+                    <button type="button" class="btn-cambiar-widget" id="btnCambiarTip" title="Ver otra regla ortográfica">
+                        Otra regla ↻
+                    </button>
+                </div>
+
+                <p class="tip-texto" id="tipReglaTexto">
+                    Se escriben con <strong>b</strong> los verbos terminados en <strong>-bir</strong>, excepto <em>hervir, servir y vivir</em>.
+                </p>
+
+                <div class="tip-pie">
+                    <span class="tip-ejemplo" id="tipEjemploTexto">Ej.: escribir, recibir, subir</span>
+                    <a href="reto_diario.html" class="link-reto-rapido">Reto diario →</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel-derecho">
+
+        <h1>
+            Selecciona un módulo
+        </h1>
+
+        <p class="subtexto">
+            Elige el módulo con el que quieres
+            practicar y mejorar tu ortografía.
+        </p>
+
+        <div class="grid-modulos">
+
+            <div class="card-modulo">
+
+                <h2>B / V</h2>
+
+                <p>
+                    Practica el uso correcto
+                    de la B y la V.
+                </p>
+
+                <div class="progreso-modulo">
+                    <div class="progreso-texto">
+                        <span>Progreso</span>
+                        <span id="porcentajeBV">0%</span>
+                    </div>
+                    <div class="barra-modulo">
+                        <div class="barra-modulo-interna" id="barraBV"></div>
+                    </div>
+                </div>
+
+                <button id="btnBV">
+                    Practicar
+                </button>
+
+            </div>
+
+            <div class="card-modulo">
+
+                <h2>C / S / Z</h2>
+
+                <p>
+                    Aprende a diferenciar
+                    estas grafías.
+                </p>
+
+                <div class="progreso-modulo">
+                    <div class="progreso-texto">
+                        <span>Progreso</span>
+                        <span id="porcentajeCSZ">0%</span>
+                    </div>
+                    <div class="barra-modulo">
+                        <div class="barra-modulo-interna" id="barraCSZ"></div>
+                    </div>
+                </div>
+
+                <button id="btnCSZ">
+                    Practicar
+                </button>
+
+            </div>
+
+            <div class="card-modulo">
+
+                <h2>H</h2>
+
+                <p>
+                    Refuerza el uso
+                    de la H muda.
+                </p>
+
+                <div class="progreso-modulo">
+                    <div class="progreso-texto">
+                        <span>Progreso</span>
+                        <span id="porcentajeH">0%</span>
+                    </div>
+                    <div class="barra-modulo">
+                        <div class="barra-modulo-interna" id="barraH"></div>
+                    </div>
+                </div>
+
+                <button id="btnH">
+                    Practicar
+                </button>
+
+            </div>
+
+            <div class="card-modulo">
+
+                <h2>G / J</h2>
+
+                <p>
+                    Domina las reglas
+                    de la G y la J.
+                </p>
+
+                <div class="progreso-modulo">
+                    <div class="progreso-texto">
+                        <span>Progreso</span>
+                        <span id="porcentajeGJ">0%</span>
+                    </div>
+                    <div class="barra-modulo">
+                        <div class="barra-modulo-interna" id="barraGJ"></div>
+                    </div>
+                </div>
+
+                <button id="btnGJ">
+                    Practicar
+                </button>
+
+            </div>
+
+            <div class="card-modulo card-modulo-final bloqueado" id="cardModuloFinal">
+
+                <h2>
+                    <span>Evaluación Final</span>
+                    <span class="badge-estado-final" id="badgeEstadoFinal">🔒 Bloqueado</span>
+                </h2>
+
+                <p id="descModuloFinal">
+                    Completa al 100% los módulos B/V, C/S/Z, H y G/J para desbloquear la Prueba Suprema.
+                </p>
+
+                <div class="progreso-modulo">
+                    <div class="progreso-texto">
+                        <span id="labelProgresoFinal">Módulos listos</span>
+                        <span id="porcentajeFinal">0 / 4</span>
+                    </div>
+                    <div class="barra-modulo">
+                        <div class="barra-modulo-interna" id="barraFinal"></div>
+                    </div>
+                </div>
+
+                <button id="btnFinal" disabled>
+                    🔒 Bloqueado
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIPIKA - Reto diario</title>
+    <link rel="icon" type="image/png" href="PESTANA T.png">
+    <link rel="shortcut icon" type="image/png" href="PESTANA T.png">
+    <link rel="apple-touch-icon" href="PESTANA T.png">
+    <link rel="stylesheet" href="logros.css">
+    <script defer src="logros.js"></script>
+
+    <link rel="stylesheet" href="reto_diario.css">
+    <link rel="stylesheet" href="racha.css">
+    <script defer src="racha.js"></script>
+    <script defer src="reto_diario.js"></script>
+    <link rel="stylesheet" href="animaciones_botones.css">
+    <script defer src="animaciones_botones.js"></script>
+</head>
+<body>
+
+<header class="topbar-reto">
+    <div class="logo-zona">
+        <img
+            src="TIPIKA SUPERIOR IZQUIERDA.png"
+            alt="TIPIKA">
+    </div>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="reto_diario.html" class="activo">Reto diario</a>
+        <a href="logros.html">Logros</a>
+    </nav>
+
+    <div class="usuario-zona">
+        <div class="racha-wrapper" id="rachaWrapper">
+            <button type="button" class="racha" id="rachaTopbar" aria-label="Ver progreso de racha diaria">
+                <img src="LOGO_RACHA.png" alt="Fuego de racha" class="icono-racha-btn">
+                <span class="texto-racha-btn">0 / D</span>
+            </button>
+            <div class="popover-racha" id="popoverRacha" role="tooltip"></div>
+        </div>
+
+        <a href="cuenta.html" class="avatar" title="Mi cuenta" aria-label="Ir a mi cuenta">
+            👤
+        </a>
+    </div>
+</header>
+
+<main class="contenedor-reto">
+
+    <!-- VISTA 1: PANEL PRINCIPAL DE RETOS DIARIOS (2 COLUMNAS) -->
+    <section id="vistaResumenReto" class="vista-resumen">
+
+        <!-- COLUMNA IZQUIERDA: BANNER MORADO + RETO DE HOY + CALENDARIO -->
+        <div class="columna-izquierda">
+
+            <div class="cabecera-retos">
+                <h1>Retos diarios</h1>
+                <p>Resumen de tu rendimiento ortográfico</p>
+            </div>
+
+            <div class="zona-cards-izquierda">
+
+                <!-- TARJETA: RETO DE HOY -->
+                <article class="card-reto-hoy">
+                    <div class="cabecera-reto-hoy">
+                        <h2>Reto de hoy</h2>
+                        <span class="etiqueta-dia" id="etiquetaDia">Día 7 · Sábado</span>
+                    </div>
+
+                    <p class="descripcion-reto" id="descripcionReto">
+                        <strong>Completa</strong> 10 ejercicios de ortografía antes de que acabe el tiempo
+                    </p>
+
+                    <div class="pills-reto">
+                        <span class="pill-coral" id="pillEjercicios">10 ejercicios</span>
+                        <span class="pill-coral" id="pillTiempo">1 minuto</span>
+                        <span class="pill-coral" id="pillModulos">B/V + H</span>
+                    </div>
+                </article>
+
+                <!-- TARJETA: CALENDARIO MENSUAL -->
+                <article class="card-calendario">
+                    <h2 id="tituloMesCalendario">Noviembre</h2>
+
+                    <div class="calendario-caja">
+                        <div class="calendario-semana">
+                            <span>DO</span>
+                            <span>LU</span>
+                            <span>MA</span>
+                            <span>MI</span>
+                            <span>JU</span>
+                            <span>VI</span>
+                            <span>SA</span>
+                        </div>
+                        <div class="calendario-dias" id="gridCalendarioDias"></div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: DESAFÍO ACTIVO + ÚLTIMOS 7 DÍAS -->
+        <div class="columna-derecha">
+
+            <!-- TARJETA SUPERIOR: DESAFÍO DEL DÍA -->
+            <article class="card-desafio">
+                <h2 id="tituloDesafio">Desafío: Letras confusas</h2>
+
+                <div class="caja-recompensa">
+                    <div class="icono-trofeo">
+                        🏆
+                    </div>
+                    <div class="texto-recompensa">
+                        <strong id="puntosRecompensa">+ 120 puntos</strong>
+                        <span id="textoRachaRecompensa">Bono especial por completar el desafío del día</span>
+                    </div>
+                </div>
+
+                <div id="bannerCompletado" class="banner-completado oculto">
+                    ✅ ¡Ya completaste este reto hoy! Vuelve mañana para un nuevo desafío.
+                </div>
+
+                <div class="zona-boton-empezar">
+                    <button id="btnEmpezarReto" class="btn-empezar">
+                        <span id="textoBtnEmpezar">Empezar reto diario</span>
+                        <span class="triangulo-play">▶</span>
+                    </button>
+                </div>
+
+                <div class="selector-prueba">
+                    <label for="selectDiaPrueba">Probar retos de los 7 días:</label>
+                    <select id="selectDiaPrueba"></select>
+                </div>
+            </article>
+
+            <!-- TARJETA INFERIOR: ÚLTIMOS 7 DÍAS -->
+            <article class="card-ultimos-dias">
+                <h2>Últimos 7 días</h2>
+                <div class="lista-ultimos-dias" id="listaUltimos7Dias"></div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- VISTA 2: EJERCICIOS INTERACTIVOS DEL RETO DIARIO -->
+    <section id="vistaJuegoReto" class="vista-juego oculto">
+
+        <div class="barra-superior-juego">
+            <button
+                type="button"
+                class="btn-volver"
+                id="btnSalirReto"
+                title="Volver al resumen del reto">
+                ←
+            </button>
+
+            <div class="progreso-juego">
+                <div class="cabecera-progreso">
+                    <span id="contadorPregunta">Pregunta 1 de 10</span>
+                    <span class="temporizador" id="temporizadorReto">⏱ 01:00</span>
+                    <span id="porcentajeReto">0%</span>
+                </div>
+
+                <div class="barra-progreso">
+                    <div id="barraInternaReto"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contenedor-ejercicio">
+            <div class="tarjeta-ejercicio">
+                <span class="badge-modulo-pregunta" id="badgeModuloPregunta">B / V</span>
+                <h2>ELIGE LA OPCIÓN CORRECTA</h2>
+                <h3 id="textoPregunta"></h3>
+                <div id="contenedorOpciones"></div>
+            </div>
+
+            <div id="panelResultadoReto" class="panel-resultado oculto">
+                <h2 id="tituloResultadoReto"></h2>
+                <p id="explicacionReto"></p>
+            </div>
+        </div>
+
+        <div class="acciones-juego">
+            <button id="btnAceptarReto" disabled>
+                Aceptar
+            </button>
+
+            <button id="btnContinuarReto" class="oculto">
+                Continuar
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

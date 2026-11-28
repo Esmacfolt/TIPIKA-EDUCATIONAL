@@ -1,0 +1,528 @@
+/* ==========================================================================
+   TIPIKA - ESTILOS PARA NUEVAS ACTIVIDADES INTERACTIVAS (B/V, C/S/Z, G/J, H)
+   ========================================================================== */
+
+.imagen-enunciado-box {
+    margin: 0 auto 14px;
+    text-align: center;
+}
+
+.imagen-enunciado-box img {
+    max-width: 100%;
+    max-height: 230px;
+    border-radius: 20px;
+    border: 3px solid #6459e8;
+    box-shadow: 0 8px 20px rgba(62, 58, 108, 0.16);
+    background: #ffffff;
+    object-fit: contain;
+}
+
+/* --- MÓDULO B/V: EMPAREJAR IMÁGENES CON TARJETAS --- */
+.contenedor-emparejar-bv {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.grid-imagenes-bv {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card-img-bv {
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    border-radius: 22px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 14px rgba(30, 27, 75, 0.08);
+}
+
+.card-img-bv img {
+    width: 100%;
+    height: 135px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+.card-img-bv .slot-tarjeta-bv {
+    width: 100%;
+    min-height: 38px;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
+    color: #475569;
+    background: #f8fafc;
+    padding: 4px 8px;
+}
+
+.card-img-bv.lista-para-enlazar {
+    border-color: #6459e8;
+    box-shadow: 0 0 0 4px rgba(100, 89, 232, 0.18);
+}
+
+.card-img-bv.estado-correcta {
+    border-color: #22c55e;
+    background: #f0fdf4;
+    cursor: default;
+}
+
+.card-img-bv.estado-correcta .slot-tarjeta-bv {
+    border-style: solid;
+    border-color: #22c55e;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.card-img-bv.estado-trampa {
+    border-color: #ef4444;
+    background: #fef2f2;
+    cursor: default;
+}
+
+.card-img-bv.estado-trampa .slot-tarjeta-bv {
+    border-style: solid;
+    border-color: #ef4444;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.banco-tarjetas-bv {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-tarjeta-bv {
+    background: #eceaff;
+    color: #5e54eb;
+    border: 3px solid #6459e8;
+    border-radius: 16px;
+    padding: 12px 22px;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-tarjeta-bv.activa {
+    background: #6459e8;
+    color: #e0fe52;
+    transform: translateY(-2px);
+}
+
+.btn-tarjeta-bv.usada {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.feedback-inmediato-bv {
+    padding: 14px 18px;
+    border-radius: 18px;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: left;
+    animation: aparecerSuave 0.25s ease;
+}
+
+.feedback-inmediato-bv.ok {
+    background: #dcfce7;
+    border: 2px solid #22c55e;
+    color: #14532d;
+}
+
+.feedback-inmediato-bv.warn {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #78350f;
+}
+
+/* --- MÓDULO C/S/Z: CONECTA EL SIGNIFICADO Y EMOJIS --- */
+.emoji-gigante-box {
+    font-size: 76px;
+    line-height: 1.1;
+    margin: 6px auto 12px;
+    background: #eceaff;
+    border: 2px dashed #6459e8;
+    border-radius: 26px;
+    width: 140px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(100, 89, 232, 0.14);
+}
+
+.grid-conectar-csz {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 18px;
+    margin-top: 10px;
+    align-items: stretch;
+}
+
+.columna-conectar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-conectar-palabra,
+.item-conectar-dibujo {
+    border: 3px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 12px 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.item-conectar-palabra {
+    justify-content: center;
+    font-size: 18px;
+    color: #1e1b4b;
+}
+
+.item-conectar-dibujo .emoji-mini {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.item-conectar-dibujo .desc-mini {
+    font-size: 14.5px;
+    color: #334155;
+    line-height: 1.35;
+}
+
+.item-conectar-palabra.seleccionada,
+.item-conectar-dibujo.seleccionada {
+    border-color: #6459e8;
+    background: #eceaff;
+    color: #5e54eb;
+}
+
+.item-conectar-palabra.emparejada,
+.item-conectar-dibujo.emparejada {
+    border-color: #22c55e;
+    background: #dcfce7;
+    color: #166534;
+    cursor: default;
+}
+
+.item-conectar-palabra.error-temp,
+.item-conectar-dibujo.error-temp {
+    border-color: #ef4444;
+    background: #fee2e2;
+}
+
+/* --- MÓDULO G/J: POEMA ARRASTRABLE Y DETECTIVE ORTOGRÁFICO --- */
+.banco-letras-arrastre {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.ficha-arrastre-gj {
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+    background: #6459e8;
+    color: #e0fe52;
+    border: 3px solid #1e1b4b;
+    font-size: 30px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 8px 16px rgba(100, 89, 232, 0.28);
+    transition: transform 0.15s ease;
+}
+
+.ficha-arrastre-gj.seleccionada-toque {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px #e0fe52, 0 8px 18px rgba(100, 89, 232, 0.35);
+}
+
+.contenedor-poema-gj {
+    background: #f8fafc;
+    border: 2px dashed #6459e8;
+    border-radius: 22px;
+    padding: 20px 22px;
+    text-align: left;
+    font-size: 17.5px;
+    line-height: 2.15;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.contenedor-poema-gj p {
+    margin-bottom: 10px;
+}
+
+.casilla-drop-gj {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 32px;
+    padding: 0 6px;
+    margin: 0 2px;
+    border: 2px dashed #6459e8;
+    border-radius: 10px;
+    background: #eceaff;
+    color: #5e54eb;
+    font-weight: 900;
+    font-size: 16px;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.casilla-drop-gj.over {
+    background: #e0fe52;
+    transform: scale(1.08);
+}
+
+.casilla-drop-gj.llena {
+    border-style: solid;
+    background: #6459e8;
+    color: #ffffff;
+}
+
+.casilla-drop-gj.correcta {
+    border-color: #22c55e;
+    background: #22c55e;
+    color: #ffffff;
+}
+
+.casilla-drop-gj.incorrecta {
+    border-color: #ef4444;
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.contenedor-detective-gj {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 22px;
+    padding: 20px 22px;
+    text-align: justify;
+    font-size: 17px;
+    line-height: 2.05;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.bloque-palabra-detective {
+    display: inline-block;
+    padding: 2px 10px;
+    margin: 2px 3px;
+    border-radius: 10px;
+    border: 2px solid #94a3b8;
+    background: #ffffff;
+    color: #1e1b4b;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bloque-palabra-detective:hover {
+    border-color: #6459e8;
+    background: #eceaff;
+}
+
+.bloque-palabra-detective.revisada-ok {
+    border-color: #94a3b8;
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.bloque-palabra-detective.corregida-ganadora {
+    border-color: #22c55e;
+    background: #dcfce7;
+    color: #166534;
+    cursor: default;
+}
+
+.contador-detective {
+    margin-top: 12px;
+    font-weight: 800;
+    color: #5e54eb;
+    font-size: 15.5px;
+    text-align: center;
+}
+
+/* --- MÓDULO H: SOPA DE LETRAS Y ADIVINA LA PALABRA --- */
+.contenedor-sopa-h {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.lista-palabras-sopa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.chip-palabra-sopa {
+    background: #eceaff;
+    color: #5e54eb;
+    border: 2px solid #6459e8;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.chip-palabra-sopa.encontrada {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+    text-decoration: line-through;
+}
+
+.grid-sopa-letras {
+    display: grid;
+    grid-template-columns: repeat(10, 34px);
+    gap: 4px;
+    background: #eceaff;
+    padding: 10px;
+    border-radius: 18px;
+    border: 3px solid #6459e8;
+    user-select: none;
+    touch-action: none;
+}
+
+.celda-sopa {
+    width: 34px;
+    height: 34px;
+    background: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
+    color: #1e1b4b;
+    cursor: pointer;
+}
+
+.celda-sopa.seleccionando {
+    background: #e0fe52;
+    color: #1e1b4b;
+}
+
+.celda-sopa.hallada {
+    background: #22c55e;
+    color: #ffffff;
+}
+
+.casillas-palabra-oculta {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0 18px;
+}
+
+.casilla-letra-h {
+    width: 46px;
+    height: 52px;
+    border-radius: 14px;
+    border: 3px solid #6459e8;
+    background: #eceaff;
+    color: #1e1b4b;
+    font-size: 24px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.casilla-letra-h.fija {
+    background: #6459e8;
+    color: #e0fe52;
+}
+
+.teclado-letras-h {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.tecla-h {
+    width: 42px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    font-weight: 800;
+    font-size: 16px;
+    color: #1e1b4b;
+    cursor: pointer;
+}
+
+.tecla-h:hover:not(:disabled) {
+    border-color: #6459e8;
+    background: #eceaff;
+}
+
+.tecla-h.borrar-h {
+    width: auto;
+    padding: 0 14px;
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+@keyframes aparecerSuave {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 680px) {
+    .grid-imagenes-bv {
+        grid-template-columns: 1fr;
+    }
+    .grid-conectar-csz {
+        grid-template-columns: 1fr;
+    }
+    .grid-sopa-letras {
+        grid-template-columns: repeat(10, 28px);
+    }
+    .celda-sopa {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+    }
+}

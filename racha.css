@@ -1,0 +1,339 @@
+/* =========================================================
+   COMPONENTE GLOBAL DE RACHA DIARIA (TOPBAR + POPOVER)
+   ========================================================= */
+
+.racha-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Puente invisible para evitar que el popover se cierre al mover el cursor */
+.racha-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    min-width: 220px;
+    height: 16px;
+    background: transparent;
+}
+
+.racha {
+    background: #ffffff;
+    border: 2px solid transparent;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(32, 26, 94, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.racha:hover,
+.racha:focus-visible,
+.racha-wrapper:hover .racha,
+.racha-wrapper:focus-within .racha {
+    transform: translateY(-2px);
+    border-color: #e0fe52;
+    box-shadow: 0 8px 20px rgba(32, 26, 94, 0.26);
+    outline: none;
+}
+
+.icono-racha-btn {
+    width: 20px;
+    height: 26px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.racha-wrapper:hover .icono-racha-btn,
+.racha-wrapper:focus-within .icono-racha-btn {
+    transform: scale(1.12) rotate(-4deg);
+}
+
+.texto-racha-btn {
+    line-height: 1;
+    letter-spacing: 0.2px;
+}
+
+/* AVATAR DE CUENTA EN LA ESQUINA SUPERIOR DERECHA */
+.avatar {
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avatar:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(32, 26, 94, 0.26);
+}
+
+/* TARJETA DESPLEGABLE AL PASAR EL CURSOR */
+.popover-racha {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: -8px;
+    width: 356px;
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 20px 22px;
+    border: 2px solid #eceaff;
+    box-shadow: 10px 10px 0px rgba(72, 68, 118, 0.34), 0 18px 36px rgba(15, 23, 42, 0.18);
+    z-index: 1200;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.98);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    text-align: left;
+    color: #0f172a;
+}
+
+/* Flecha superior de la tarjeta */
+.popover-racha::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: 42px;
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border-top: 2px solid #eceaff;
+    border-left: 2px solid #eceaff;
+    transform: rotate(45deg);
+}
+
+.racha-wrapper:hover .popover-racha,
+.racha-wrapper:focus-within .popover-racha {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* CABECERA DEL POPOVER */
+.popover-racha-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.popover-racha-principal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.popover-fuego-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    background: #fff0ee;
+    border: 2px solid #ffd5cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.popover-fuego-badge img {
+    width: 28px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.popover-racha-titulos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.popover-etiqueta {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+}
+
+.popover-dias-numero {
+    font-size: 22px;
+    font-weight: 800;
+    color: #5e54eb;
+    line-height: 1.15;
+}
+
+.popover-record-pill {
+    background: #ecf9b4;
+    border: 1.5px solid #c6e22b;
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 14px;
+    white-space: nowrap;
+}
+
+/* BLOQUE DE PROGRESO DIARIO */
+.popover-progreso-caja {
+    background: #f6f6fc;
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.popover-estado-hoy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.popover-estado-hoy.completado {
+    background: #dff1ab;
+    color: #2f4f05;
+}
+
+.popover-estado-hoy.pendiente {
+    background: #ffe8e5;
+    color: #b42318;
+}
+
+.popover-meta-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 7px;
+}
+
+.popover-meta-fila strong {
+    color: #5e54eb;
+    font-weight: 700;
+}
+
+.popover-barra-fondo {
+    width: 100%;
+    height: 10px;
+    background: #e2e4ec;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.popover-barra-relleno {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff7b70 0%, #ff5757 100%);
+    transition: width 0.35s ease;
+}
+
+.popover-barra-relleno.meta-cumplida {
+    background: linear-gradient(90deg, #98c908 0%, #6459e8 100%);
+}
+
+/* PROGRESO SEMANAL */
+.popover-semana-bloque {
+    margin-bottom: 12px;
+}
+
+.popover-semana-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.popover-semana-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.popover-dia-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.popover-dia-nombre {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.popover-dia-circulo {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.popover-dia-circulo.activo {
+    background: #ffe8e5;
+    border-color: #ff7457;
+}
+
+.popover-dia-circulo.activo img {
+    width: 17px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.popover-dia-circulo.hoy-pendiente {
+    background: #eceaff;
+    border: 2px dashed #6459e8;
+    color: #5e54eb;
+}
+
+.popover-dia-circulo.hoy-activo {
+    box-shadow: 0 0 0 2.5px #6459e8;
+}
+
+.popover-nota-pie {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.35;
+    border-top: 1px solid #eef0f6;
+    padding-top: 10px;
+}
+
+@media (max-width: 520px) {
+    .popover-racha {
+        width: 310px;
+        right: -54px;
+        padding: 16px 18px;
+    }
+
+    .popover-racha::before {
+        right: 88px;
+    }
+}

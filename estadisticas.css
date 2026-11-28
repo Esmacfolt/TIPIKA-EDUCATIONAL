@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #b0aed5;
+    background-image: url("estadistica fondo.png");
+    background-position: center bottom;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* TOPBAR */
+.topbar-estadisticas {
+    height: 90px;
+    background: #6459e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 36px;
+}
+
+.logo-zona img {
+    height: 60px;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    padding-bottom: 6px;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #e0fe52;
+}
+
+.activo {
+    color: #e0fe52;
+    border-bottom: 4px solid #e0fe52;
+}
+
+.usuario-zona {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.racha {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+/* LAYOUT PRINCIPAL EN 2 COLUMNAS */
+.contenedor-estadisticas {
+    width: 100%;
+    min-height: calc(100vh - 90px);
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 48px;
+    padding: 20px 56px 28px 0;
+}
+
+/* COLUMNA IZQUIERDA */
+.columna-izquierda {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* PÍLDORA MORADA PEGADA A LA IZQUIERDA */
+.cabecera-estadisticas {
+    background: #726ae5;
+    width: fit-content;
+    min-width: 560px;
+    max-width: 100%;
+    padding: 20px 64px 22px 64px;
+    border-radius: 0 68px 68px 0;
+    margin-top: 4px;
+}
+
+.cabecera-estadisticas h1 {
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.cabecera-estadisticas p {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+/* TARJETA BLANCA DE PRECISIÓN POR MÓDULO */
+.zona-tarjeta-precision {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    padding: 26px 0 0 64px;
+}
+
+.tarjeta-precision {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 36px;
+    padding: 36px 48px 40px;
+    box-shadow: 14px 14px 0px rgba(72, 68, 118, 0.42);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tarjeta-precision h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 28px;
+}
+
+.item-modulo {
+    margin-bottom: 26px;
+}
+
+.item-modulo:last-child {
+    margin-bottom: 0;
+}
+
+.info-modulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.nombre-modulo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.porcentaje-modulo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #5e54eb;
+}
+
+.barra-fondo {
+    width: 100%;
+    height: 18px;
+    background: #e6e8ec;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.barra-relleno {
+    height: 100%;
+    width: 0%;
+    border-radius: 12px;
+    transition: width 0.5s ease;
+}
+
+.relleno-bv {
+    background: #ff7b70;
+}
+
+.relleno-csz {
+    background: #ff7457;
+}
+
+.relleno-gj {
+    background: #fe9158;
+}
+
+.relleno-h {
+    background: #ff5757;
+}
+
+/* COLUMNA DERECHA: PANEL TRANSLÚCIDO VERTICAL */
+.columna-derecha {
+    width: clamp(410px, 34vw, 500px);
+    flex-shrink: 0;
+    display: flex;
+    padding-top: 4px;
+}
+
+.panel-metricas {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.30);
+    backdrop-filter: blur(4px);
+    border-radius: 44px;
+    padding: 20px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.card-resumen {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-resumen h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.valor-numero {
+    font-size: 36px;
+    font-weight: 700;
+    color: #5e54eb;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.subdato {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ff5757;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1120px) {
+    .contenedor-estadisticas {
+        flex-direction: column;
+        padding: 24px 24px 48px 0;
+        gap: 28px;
+    }
+
+    .zona-tarjeta-precision {
+        padding: 28px 0 0 24px;
+    }
+
+    .columna-derecha {
+        width: calc(100% - 24px);
+        margin-left: 24px;
+        padding-top: 0;
+    }
+
+    .panel-metricas {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        border-radius: 34px;
+    }
+}
+
+@media (max-width: 640px) {
+    .cabecera-estadisticas {
+        min-width: 0;
+        width: calc(100% - 16px);
+        padding: 20px 32px 20px 24px;
+    }
+
+    .cabecera-estadisticas h1 {
+        font-size: 28px;
+    }
+
+    .tarjeta-precision {
+        padding: 28px 24px;
+    }
+
+    .panel-metricas {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+}

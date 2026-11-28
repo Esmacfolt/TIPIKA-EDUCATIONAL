@@ -1,0 +1,511 @@
+/* ==========================================================================
+   TIPIKA - SISTEMA GLOBAL DE ANIMACIONES ESPECTACULARES PARA BOTONES
+   ========================================================================== */
+
+:root {
+    --tipika-morado: #6459e8;
+    --tipika-morado-claro: #847ce2;
+    --tipika-lima: #e0fe52;
+    --tipika-lima-fuerte: #bfe018;
+    --tipika-coral: #fa898b;
+    --tipika-verde: #22c55e;
+    --tipika-rojo: #ef4444;
+    --curva-resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   1. BASE UNIVERSAL PARA TODOS LOS BOTONES INTERACTIVOS
+   ========================================================================== */
+button:not(.btn-cerrar-modal):not(.toast-logro-cerrar),
+.btn-volver,
+.btn-empezar,
+.btn-filtro-logro,
+.btn-accion-cuenta,
+.btn-reclamar-regalo,
+.btn-modal-primario,
+.btn-modal-lima,
+.btn-modal-secundario,
+.btn-modal-whatsapp,
+.btn-modal-nativo,
+.btn-eliminar-amigo,
+.racha,
+.avatar,
+#irLogin,
+#irRegistro {
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    will-change: transform, box-shadow;
+}
+
+button,
+.btn-volver,
+.btn-empezar,
+.btn-filtro-logro,
+.btn-accion-cuenta,
+.btn-reclamar-regalo,
+.btn-modal-primario,
+.btn-modal-lima,
+.btn-modal-secundario,
+.btn-modal-whatsapp,
+.btn-modal-nativo,
+.btn-cerrar-modal,
+.btn-eliminar-amigo,
+.toast-logro-cerrar,
+.racha,
+.avatar,
+#irLogin,
+#irRegistro {
+    transition:
+        transform 0.28s var(--curva-resorte),
+        box-shadow 0.28s var(--curva-suave),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        filter 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Destello diagonal de luz (sheen) en botones principales */
+button:not(:disabled):not(.btn-cerrar-modal):not(.btn-eliminar-amigo):not(.toast-logro-cerrar)::before,
+.btn-modal-whatsapp::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -75%;
+    width: 45%;
+    height: 160%;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.38) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-22deg);
+    pointer-events: none;
+    transition: left 0.65s var(--curva-suave);
+    z-index: 1;
+}
+
+button:not(:disabled):not(.btn-cerrar-modal):not(.btn-eliminar-amigo):not(.toast-logro-cerrar):hover::before,
+.btn-modal-whatsapp:hover::before {
+    left: 135%;
+}
+
+/* Elevación elástica al pasar el cursor y compresión táctil al hacer clic */
+button:not(:disabled):hover,
+.btn-modal-whatsapp:hover {
+    transform: translateY(-3px) scale(1.028);
+}
+
+button:not(:disabled):active,
+.btn-modal-whatsapp:active {
+    transform: translateY(1px) scale(0.96);
+    transition-duration: 0.09s;
+}
+
+/* Botones deshabilitados: sin elevación ni destellos */
+button:disabled {
+    cursor: not-allowed;
+    transform: none !important;
+    filter: grayscale(0.25) opacity(0.65);
+}
+
+/* Onda expansiva (Ripple) generada al hacer clic */
+.tipika-ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(224, 254, 82, 0.28) 65%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    animation: tipikaRippleExpand 0.65s var(--curva-suave) forwards;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes tipikaRippleExpand {
+    to {
+        transform: scale(3.2);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   2. BOTONES DE INICIO DE SESIÓN Y REGISTRO (index.html)
+   ========================================================================== */
+#registroForm button[type="submit"],
+#loginForm button[type="submit"] {
+    box-shadow: 0 8px 20px rgba(100, 89, 232, 0.28);
+}
+
+#registroForm button[type="submit"]:hover,
+#loginForm button[type="submit"]:hover {
+    box-shadow:
+        0 14px 28px rgba(100, 89, 232, 0.44),
+        0 0 0 3px rgba(224, 254, 82, 0.7);
+}
+
+#irLogin,
+#irRegistro {
+    display: inline-block;
+    cursor: pointer;
+    padding: 3px 12px;
+    border-radius: 999px;
+}
+
+#irLogin:hover,
+#irRegistro:hover {
+    transform: translateY(-2px) scale(1.06);
+    background: rgba(100, 89, 232, 0.14);
+}
+
+#irLogin:active,
+#irRegistro:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================================================
+   3. BOTONES DE MÓDULOS EN INICIO (inicio.html)
+   ========================================================================== */
+.card-modulo button,
+#btnBV,
+#btnCSZ,
+#btnH,
+#btnGJ {
+    box-shadow: 0 6px 16px rgba(100, 89, 232, 0.24);
+}
+
+.card-modulo button:hover,
+#btnBV:hover,
+#btnCSZ:hover,
+#btnH:hover,
+#btnGJ:hover {
+    transform: translateY(-4px) scale(1.045);
+    box-shadow:
+        0 12px 24px rgba(100, 89, 232, 0.38),
+        0 0 0 3px rgba(224, 254, 82, 0.78);
+}
+
+/* ==========================================================================
+   4. EJERCICIOS Y RETO DIARIO (bv, csz, gj, h, reto_diario)
+   ========================================================================== */
+#opciones button,
+#contenedorOpciones button {
+    animation: tipikaOpcionEntrada 0.38s var(--curva-resorte) backwards;
+}
+
+#opciones button:nth-child(1),
+#contenedorOpciones button:nth-child(1) { animation-delay: 0.03s; }
+#opciones button:nth-child(2),
+#contenedorOpciones button:nth-child(2) { animation-delay: 0.09s; }
+#opciones button:nth-child(3),
+#contenedorOpciones button:nth-child(3) { animation-delay: 0.15s; }
+#opciones button:nth-child(4),
+#contenedorOpciones button:nth-child(4) { animation-delay: 0.21s; }
+
+@keyframes tipikaOpcionEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#opciones button:not(:disabled):hover,
+#contenedorOpciones button:not(:disabled):hover {
+    transform: translateY(-3px) scale(1.022);
+    box-shadow: 0 10px 22px rgba(100, 89, 232, 0.26);
+}
+
+/* Opción seleccionada: pulso eléctrico suave */
+#opciones button.seleccionada,
+#contenedorOpciones button.seleccionada {
+    animation: tipikaPulsoSeleccion 1.8s ease-in-out infinite;
+    box-shadow: 0 0 0 3px rgba(100, 89, 232, 0.35), 0 10px 20px rgba(100, 89, 232, 0.25);
+}
+
+@keyframes tipikaPulsoSeleccion {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(100, 89, 232, 0.35), 0 8px 18px rgba(100, 89, 232, 0.22);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(224, 254, 82, 0.58), 0 12px 24px rgba(100, 89, 232, 0.34);
+    }
+}
+
+/* Respuesta correcta: salto de celebración */
+#opciones button.correcta,
+#contenedorOpciones button.correcta {
+    animation: tipikaAciertoBounce 0.55s var(--curva-resorte) forwards !important;
+    box-shadow: 0 10px 24px rgba(34, 197, 94, 0.4);
+}
+
+@keyframes tipikaAciertoBounce {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.07) translateY(-4px); }
+    65%  { transform: scale(0.98); }
+    100% { transform: scale(1.02); }
+}
+
+/* Respuesta incorrecta: sacudida horizontal */
+#opciones button.incorrecta,
+#contenedorOpciones button.incorrecta {
+    animation: tipikaErrorShake 0.46s ease forwards !important;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.34);
+}
+
+@keyframes tipikaErrorShake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-8px); }
+    40%      { transform: translateX(8px); }
+    60%      { transform: translateX(-5px); }
+    80%      { transform: translateX(5px); }
+}
+
+/* Botón Aceptar activo */
+#btnAceptar:not(:disabled),
+#btnAceptarReto:not(:disabled) {
+    animation: tipikaLatidoActivo 2s ease-in-out infinite;
+    box-shadow: 0 10px 22px rgba(100, 89, 232, 0.35);
+}
+
+@keyframes tipikaLatidoActivo {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 20px rgba(100, 89, 232, 0.3);
+    }
+    50% {
+        transform: scale(1.038);
+        box-shadow: 0 12px 28px rgba(100, 89, 232, 0.48), 0 0 0 4px rgba(224, 254, 82, 0.48);
+    }
+}
+
+/* Botón Continuar: entrada triunfal con rebote */
+#btnContinuar:not(.oculto),
+#btnContinuarReto:not(.oculto) {
+    animation: tipikaContinuarPop 0.42s var(--curva-resorte) forwards;
+    box-shadow: 0 10px 24px rgba(34, 197, 94, 0.36);
+}
+
+@keyframes tipikaContinuarPop {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.86);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Botón Volver (←) */
+.btn-volver:hover {
+    transform: translateX(-4px) scale(1.08) rotate(-6deg);
+    box-shadow: 0 10px 20px rgba(62, 58, 108, 0.28);
+}
+
+.btn-volver:active {
+    transform: translateX(-6px) scale(0.94);
+}
+
+/* Botón Hero "Empezar reto diario" */
+.btn-empezar,
+#btnEmpezarReto {
+    box-shadow: 0 12px 26px rgba(100, 89, 232, 0.35);
+    animation: tipikaAuraReto 2.6s ease-in-out infinite;
+}
+
+.btn-empezar:hover,
+#btnEmpezarReto:hover {
+    transform: translateY(-4px) scale(1.048);
+    box-shadow:
+        0 18px 34px rgba(100, 89, 232, 0.48),
+        0 0 0 4px rgba(224, 254, 82, 0.72);
+}
+
+.btn-empezar .triangulo-play {
+    display: inline-block;
+    transition: transform 0.28s var(--curva-resorte);
+}
+
+.btn-empezar:hover .triangulo-play {
+    transform: translateX(5px) scale(1.22);
+}
+
+@keyframes tipikaAuraReto {
+    0%, 100% {
+        box-shadow: 0 10px 24px rgba(100, 89, 232, 0.32);
+    }
+    50% {
+        box-shadow: 0 14px 32px rgba(100, 89, 232, 0.48), 0 0 0 5px rgba(224, 254, 82, 0.34);
+    }
+}
+
+/* ==========================================================================
+   5. BOTONES DE MI CUENTA Y MODALES (cuenta.html)
+   ========================================================================== */
+.btn-accion-cuenta svg {
+    transition: transform 0.32s var(--curva-resorte);
+}
+
+.btn-compartir:hover {
+    box-shadow: 0 14px 28px rgba(250, 137, 139, 0.48);
+}
+.btn-compartir:hover svg {
+    transform: translate(4px, -3px) rotate(-10deg) scale(1.14);
+}
+
+.btn-invitar:hover {
+    box-shadow: 0 14px 28px rgba(94, 84, 235, 0.45);
+}
+.btn-invitar:hover svg {
+    transform: scale(1.15) translateY(-2px);
+}
+
+.btn-anadir:hover {
+    box-shadow: 0 14px 28px rgba(191, 224, 24, 0.52);
+}
+.btn-anadir:hover svg {
+    transform: rotate(12deg) scale(1.16);
+}
+
+.btn-cerrar-sesion:hover {
+    box-shadow: 0 14px 28px rgba(220, 38, 38, 0.45);
+}
+.btn-cerrar-sesion:hover svg {
+    transform: translateX(5px) scale(1.1);
+}
+
+/* Botón Reclamar Regalo: latido dorado-lima */
+.btn-reclamar-regalo {
+    animation: tipikaRegaloPulso 1.7s ease-in-out infinite;
+    box-shadow: 0 6px 18px rgba(224, 254, 82, 0.55);
+}
+
+.btn-reclamar-regalo:hover {
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 0 10px 24px rgba(224, 254, 82, 0.8);
+}
+
+@keyframes tipikaRegaloPulso {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
+}
+
+/* Botones de cierre y eliminar */
+.btn-cerrar-modal:hover,
+.toast-logro-cerrar:hover {
+    transform: rotate(90deg) scale(1.12);
+}
+
+.btn-eliminar-amigo:hover {
+    transform: rotate(90deg) scale(1.15);
+}
+
+/* Botones dentro de modales */
+.btn-modal-primario:hover {
+    box-shadow: 0 10px 20px rgba(100, 89, 232, 0.36);
+}
+
+.btn-modal-lima:hover {
+    box-shadow: 0 10px 20px rgba(191, 224, 24, 0.48);
+}
+
+.btn-modal-whatsapp:hover {
+    box-shadow: 0 10px 20px rgba(34, 197, 94, 0.4);
+}
+
+/* ==========================================================================
+   6. FILTROS DE LOGROS Y BARRA SUPERIOR GLOBAL
+   ========================================================================== */
+.btn-filtro-logro:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 18px rgba(100, 89, 232, 0.22);
+}
+
+.btn-filtro-logro.activo {
+    transform: translateY(-2px) scale(1.04);
+}
+
+/* Navegación superior con subrayado animado */
+nav a {
+    position: relative;
+}
+
+nav a:not(.activo)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--tipika-lima);
+    transform: translateX(-50%);
+    transition: width 0.28s var(--curva-resorte);
+}
+
+nav a:not(.activo):hover::after {
+    width: 100%;
+}
+
+/* Llama de racha animada en el topbar */
+.racha:hover .icono-racha-btn,
+.racha-wrapper:hover .icono-racha-btn {
+    animation: tipikaLlamaDanza 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes tipikaLlamaDanza {
+    from { transform: scale(1.12) rotate(-6deg); }
+    to   { transform: scale(1.22) rotate(6deg) translateY(-1px); }
+}
+
+/* Avatar superior con halo */
+.avatar:hover {
+    transform: translateY(-3px) scale(1.09) rotate(4deg);
+    box-shadow:
+        0 8px 20px rgba(24, 20, 72, 0.28),
+        0 0 0 3px var(--tipika-lima);
+}
+
+/* ==========================================================================
+   7. PARTÍCULAS DE CELEBRACIÓN AL HACER CLIC EN ACCIONES CLAVE
+   ========================================================================== */
+.tipika-sparkle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    animation: tipikaSparkleFly 0.68s var(--curva-suave) forwards;
+}
+
+@keyframes tipikaSparkleFly {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0.2);
+    }
+}
+
+/* Accesibilidad: respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

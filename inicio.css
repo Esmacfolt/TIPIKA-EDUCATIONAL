@@ -1,0 +1,582 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR (TOPBAR ORIGINAL)
+   ========================================================================== */
+.topbar-inicio {
+    height: 90px;
+    background: #6459e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 36px;
+}
+
+.logo-zona img {
+    height: 60px;
+    display: block;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+    padding-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #e0fe52;
+}
+
+nav a.activo {
+    color: #e0fe52;
+    border-bottom: 4px solid #e0fe52;
+}
+
+.usuario-zona {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL EN DOS COLUMNAS
+   ========================================================================== */
+.contenedor-principal {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    min-height: calc(100vh - 90px);
+}
+
+/* ==========================================================================
+   PANEL IZQUIERDO (BANNER + PALABRAS ALEATORIAS + MOTIVACIÓN + REGLAS)
+   ========================================================================== */
+.panel-izquierdo {
+    background: #c8e0e0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 34px;
+}
+
+.texto-banner {
+    padding: 36px 42px 26px 42px;
+}
+
+.texto-banner h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #18181b;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.texto-banner p {
+    font-size: 19px;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.imagen-banner {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.panel-izquierdo h2 {
+    padding: 24px 36px 20px 36px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #18181b;
+    text-align: center;
+    line-height: 1.35;
+}
+
+/* Contenedor de tarjetas inferiores que cubre todo el espacio izquierdo */
+.panel-izquierdo-widgets {
+    flex: 1;
+    padding: 4px 34px 0 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.widget-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.widget-titulo-grupo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.widget-titulo {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1e1b4b;
+}
+
+.btn-cambiar-widget {
+    background: #f1f5f9;
+    border: none;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.btn-cambiar-widget:hover {
+    background: #e0fe52;
+    color: #1e1b4b;
+}
+
+/* Tarjeta 1: Palabras aleatorias para ver cómo se escriben */
+.card-izquierda-palabra {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 20px 22px;
+    box-shadow: 0 10px 24px rgba(30, 27, 75, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.badge-modulo-palabra {
+    display: inline-block;
+    background: #6459e8;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+}
+
+.palabra-destacada-box {
+    background: linear-gradient(135deg, #f5f4ff 0%, #eceaff 100%);
+    border: 2px dashed rgba(100, 89, 232, 0.35);
+    border-radius: 16px;
+    padding: 13px 16px;
+    text-align: center;
+}
+
+.palabra-escritura {
+    font-size: 29px;
+    font-weight: 900;
+    color: #1e1b4b;
+    letter-spacing: 0.6px;
+    display: inline-block;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.palabra-escritura .letra-clave {
+    display: inline-block;
+    background: #e0fe52;
+    color: #1e1b4b;
+    padding: 0 6px;
+    margin: 0 1px;
+    border-radius: 7px;
+    box-shadow: 0 2px 6px rgba(100, 89, 232, 0.2);
+}
+
+.palabra-pista {
+    font-size: 15.5px;
+    color: #334155;
+    line-height: 1.48;
+}
+
+/* Tarjeta 2: Mensajes de motivación */
+.card-izquierda-motivacion {
+    background: linear-gradient(135deg, #ffffff 0%, #f7f6ff 100%);
+    border-radius: 22px;
+    padding: 20px 22px;
+    box-shadow: 0 10px 24px rgba(30, 27, 75, 0.08);
+    border: 1px solid rgba(100, 89, 232, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.motivacion-frase {
+    font-size: 16.5px;
+    font-weight: 600;
+    font-style: italic;
+    color: #1e1b4b;
+    line-height: 1.52;
+}
+
+.motivacion-subtitulo {
+    font-size: 14px;
+    font-weight: 700;
+    color: #6459e8;
+    background: #eceaff;
+    padding: 7px 14px;
+    border-radius: 12px;
+    align-self: flex-start;
+    line-height: 1.35;
+}
+
+/* Tarjeta 3: Cápsula ortográfica interactiva */
+.card-izquierda-tip {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 20px 22px;
+    box-shadow: 0 10px 24px rgba(30, 27, 75, 0.08);
+    border-left: 6px solid #6459e8;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.badge-tip-modulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #eceaff;
+    color: #5246dc;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+}
+
+.tip-texto {
+    font-size: 16px;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.tip-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+    font-size: 14.5px;
+}
+
+.tip-ejemplo {
+    color: #475569;
+    font-weight: 600;
+}
+
+.link-reto-rapido {
+    text-decoration: none;
+    color: #6459e8;
+    font-weight: 800;
+    white-space: nowrap;
+    font-size: 14.5px;
+}
+
+.link-reto-rapido:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   PANEL DERECHO Y CUADRÍCULA DE MÓDULOS
+   ========================================================================== */
+.panel-derecho {
+    background: #f4f4f4;
+    padding: 40px 48px 56px 48px;
+}
+
+.panel-derecho h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #18181b;
+    margin-bottom: 8px;
+}
+
+.panel-derecho .subtexto {
+    font-size: 18.5px;
+    color: #475569;
+    margin-bottom: 28px;
+}
+
+.grid-modulos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+}
+
+/* ==========================================================================
+   TARJETAS DE LOS MÓDULOS PRINCIPALES
+   ========================================================================== */
+.card-modulo {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 22px 24px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-modulo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.11);
+}
+
+.card-modulo h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    padding: 18px 22px;
+    border-radius: 18px;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+/* Colores originales de cada módulo */
+.grid-modulos .card-modulo:nth-child(1) h2,
+.grid-modulos .card-modulo:nth-child(1) .barra-modulo-interna,
+.grid-modulos .card-modulo:nth-child(1) button {
+    background: #fa898b;
+}
+
+.grid-modulos .card-modulo:nth-child(2) h2,
+.grid-modulos .card-modulo:nth-child(2) .barra-modulo-interna,
+.grid-modulos .card-modulo:nth-child(2) button {
+    background: #ff8b66;
+}
+
+.grid-modulos .card-modulo:nth-child(3) h2,
+.grid-modulos .card-modulo:nth-child(3) .barra-modulo-interna,
+.grid-modulos .card-modulo:nth-child(3) button {
+    background: #ff7b6f;
+}
+
+.grid-modulos .card-modulo:nth-child(4) h2,
+.grid-modulos .card-modulo:nth-child(4) .barra-modulo-interna,
+.grid-modulos .card-modulo:nth-child(4) button {
+    background: #f6a274;
+}
+
+.card-modulo p {
+    font-size: 17px;
+    color: #334155;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.progreso-modulo {
+    margin-bottom: 18px;
+}
+
+.progreso-texto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.grid-modulos .card-modulo:nth-child(1) .progreso-texto span:last-child { color: #e86b6e; }
+.grid-modulos .card-modulo:nth-child(2) .progreso-texto span:last-child { color: #f06e46; }
+.grid-modulos .card-modulo:nth-child(3) .progreso-texto span:last-child { color: #e85f53; }
+.grid-modulos .card-modulo:nth-child(4) .progreso-texto span:last-child { color: #e0824f; }
+
+.barra-modulo {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra-modulo-interna {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.45s ease;
+}
+
+.card-modulo button {
+    align-self: flex-start;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 11px 30px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   TARJETA DE EVALUACIÓN FINAL (CENTRADA Y ARMONIZADA CON LAS DEMÁS)
+   ========================================================================== */
+.card-modulo-final {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 4px;
+    border: 2px solid rgba(100, 89, 232, 0.3);
+    background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+    box-shadow: 0 14px 30px rgba(100, 89, 232, 0.13);
+}
+
+.card-modulo-final h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 28px;
+    background: linear-gradient(135deg, #6459e8 0%, #7d73f5 100%) !important;
+    color: #ffffff !important;
+    border-bottom: 4px solid #e0fe52;
+}
+
+.badge-estado-final {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #e0fe52;
+    color: #1e1b4b;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.card-modulo-final .progreso-texto span:last-child {
+    color: #6459e8 !important;
+}
+
+.card-modulo-final .barra-modulo-interna {
+    background: linear-gradient(90deg, #6459e8 0%, #8b82f6 68%, #bfe018 100%) !important;
+}
+
+.card-modulo-final button {
+    background: linear-gradient(135deg, #6459e8 0%, #5246dc 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(100, 89, 232, 0.28);
+}
+
+.card-modulo-final button:hover:not(:disabled) {
+    box-shadow:
+        0 12px 24px rgba(100, 89, 232, 0.4),
+        0 0 0 3px rgba(224, 254, 82, 0.85);
+}
+
+/* Estado bloqueado */
+.card-modulo-final.bloqueado {
+    border: 2px dashed #cbd5e1;
+    background: #f8fafc;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+.card-modulo-final.bloqueado h2 {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%) !important;
+    border-bottom-color: #cbd5e1;
+}
+
+.card-modulo-final.bloqueado .badge-estado-final {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.card-modulo-final.bloqueado .progreso-texto span:last-child {
+    color: #64748b !important;
+}
+
+.card-modulo-final.bloqueado .barra-modulo-interna {
+    background: #94a3b8 !important;
+}
+
+.card-modulo-final button:disabled {
+    background: #cbd5e1 !important;
+    color: #475569 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .contenedor-principal {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-izquierdo-widgets {
+        padding: 4px 24px 0 24px;
+    }
+
+    .panel-derecho {
+        padding: 32px 24px 48px;
+    }
+}
+
+@media (max-width: 640px) {
+    .topbar-inicio {
+        padding: 0 16px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    .grid-modulos {
+        grid-template-columns: 1fr;
+    }
+
+    .card-modulo-final {
+        max-width: 100%;
+    }
+}

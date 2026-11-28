@@ -1,0 +1,365 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#2f2f2f;
+    overflow-x:hidden;
+}
+
+/* ==========================
+   BARRA SUPERIOR
+========================== */
+
+.topbar{
+
+    height:105px;
+
+    background:#ececec;
+
+    border-bottom:5px solid #bebebe;
+
+    display:flex;
+
+    align-items:center;
+
+    padding-left:35px;
+}
+
+.logo-t{
+
+    width:170px;
+
+    height:auto;
+
+    display:block;
+
+    object-fit:contain;
+}
+
+/* ==========================
+   FONDO LOGIN
+========================== */
+
+.contenedor-login{
+
+    min-height:calc(100vh - 105px);
+
+    background-image:url("FONDO LOGIN.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+}
+
+/* ==========================
+   TARJETA PRINCIPAL
+========================== */
+
+.card-login{
+
+    width:1200px;
+
+    min-height:650px;
+
+    display:flex;
+
+    overflow:hidden;
+}
+
+/* ==========================
+   PANEL IZQUIERDO
+========================== */
+
+.login-info{
+
+    width:50%;
+
+    padding-left:70px;
+
+    padding-right:50px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+}
+
+/* ==========================
+   LOGO TIPIKA OVALADO
+========================== */
+
+.tipika-card{
+
+    width:430px;
+
+    background:white;
+
+    padding:18px 25px;
+
+    border-radius:40px;
+
+    box-shadow:8px 8px 0px #241f60;
+
+    margin-bottom:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.tipika-card img{
+
+    width:95%;
+
+    height:auto;
+
+    display:block;
+}
+
+/* ==========================
+   TEXTO IZQUIERDO
+========================== */
+
+.login-info h1{
+
+    color:white;
+
+    font-size:42px;
+
+    line-height:1.25;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+}
+
+.login-info p{
+
+    color:white;
+
+    font-size:18px;
+
+    line-height:1.6;
+
+    max-width:430px;
+}
+
+/* ==========================
+   FORMULARIO
+========================== */
+
+.formulario{
+
+    width:50%;
+
+    background:#f1f1f1;
+
+    padding:55px 70px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+}
+
+.formulario h2{
+
+    text-align:center;
+
+    font-size:34px;
+
+    margin-bottom:10px;
+
+    color:#000;
+}
+
+.subtitulo{
+
+    text-align:center;
+
+    color:#70809a;
+
+    margin-bottom:25px;
+
+    font-size:16px;
+}
+
+label{
+
+    display:block;
+
+    font-size:16px;
+
+    margin-bottom:8px;
+}
+
+input{
+
+    width:100%;
+
+    padding:16px 18px;
+
+    margin-bottom:20px;
+
+    border:1px solid #7d8ca8;
+
+    border-radius:18px;
+
+    background:#f1f1f1;
+
+    font-size:16px;
+}
+
+input:focus{
+
+    outline:none;
+
+    border-color:#5e54eb;
+}
+
+/* ==========================
+   BOTÓN
+========================== */
+
+button{
+
+    width:240px;
+
+    margin:15px auto;
+
+    border:none;
+
+    padding:18px;
+
+    border-radius:40px;
+
+    background:#5e54eb;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+
+    background:#493fd5;
+}
+
+/* ==========================
+   ENLACES
+========================== */
+
+.cambiar{
+
+    text-align:center;
+
+    font-size:15px;
+
+    margin-top:15px;
+
+    color:#777;
+}
+
+.cambiar span{
+
+    color:#0066ff;
+
+    cursor:pointer;
+
+    font-weight:600;
+}
+
+/* ==========================
+   APP
+========================== */
+
+.oculto{
+    display:none !important;
+}
+
+.bienvenida{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#f9f8f6;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:1000px){
+
+    .card-login{
+        flex-direction:column;
+    }
+
+    .login-info,
+    .formulario{
+        width:100%;
+    }
+
+    .login-info{
+
+        text-align:center;
+
+        align-items:center;
+
+        padding:50px;
+    }
+
+    .tipika-card{
+        width:350px;
+    }
+}
+
+@media(max-width:600px){
+
+    .logo-t{
+        width:130px;
+    }
+
+    .tipika-card{
+        width:280px;
+    }
+
+    .login-info h1{
+        font-size:30px;
+    }
+
+    .formulario{
+        padding:35px;
+    }
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipika</title>
+    <link rel="icon" type="image/png" href="PESTANA T.png">
+    <link rel="shortcut icon" type="image/png" href="PESTANA T.png">
+    <link rel="apple-touch-icon" href="PESTANA T.png">
+
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="animaciones_botones.css">
+    <script defer src="animaciones_botones.js"></script>
+</head>
+
+<body>
+
+    <!-- CABECERA -->
+
+    <header class="topbar">
+
+        <img
+            src="LOGO T.png"
+            alt="Logo Tipika"
+            class="logo-t">
+
+    </header>
+
+    <!-- REGISTRO -->
+
+    <section id="registroSection" class="contenedor-login">
+
+        <div class="card-login">
+
+            <!-- IZQUIERDA -->
+
+            <div class="login-info">
+
+                <div class="tipika-card">
+                    <img
+                        src="LOGO TIPIKA.png"
+                        alt="Tipika">
+                </div>
+
+                <h1>
+                    Aprende sobre<br>
+                    grafías dudosas<br>
+                    con Tipika
+                </h1>
+
+                <p>
+                    Únete a miles de estudiantes que ya están
+                    mejorando su escritura con lecciones y retos diarios.
+                </p>
+
+            </div>
+
+            <!-- DERECHA -->
+
+            <div class="formulario">
+
+                <h2>Crear cuenta</h2>
+
+                <p class="subtitulo">
+                    ¡Regístrate y comienza a practicar gratis!
+                </p>
+
+                <form id="registroForm">
+
+                    <label>Nombre completo</label>
+
+                    <input
+                        type="text"
+                        id="regNombre"
+                        placeholder="Ej. Pepito Pérez"
+                        required>
+
+                    <label>Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="regCorreo"
+                        placeholder="Ej. usuario@gmail.com"
+                        required>
+
+                    <label>Contraseña</label>
+
+                    <input
+                        type="password"
+                        id="regPassword"
+                        placeholder="Ej. Pelapapas2000"
+                        required>
+
+                    <button type="submit">
+                        Crear mi cuenta
+                    </button>
+
+                </form>
+
+                <div class="cambiar">
+
+                    ¿Ya tienes una cuenta?
+
+                    <br>
+
+                    <span id="irLogin">
+                        Inicia sesión
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LOGIN -->
+
+    <section id="loginSection" class="contenedor-login oculto">
+
+        <div class="card-login">
+
+            <!-- IZQUIERDA -->
+
+            <div class="login-info">
+
+                <div class="tipika-card">
+                    <img
+                        src="LOGO TIPIKA.png"
+                        alt="Tipika">
+                </div>
+
+                <h1>
+                    Aprende sobre<br>
+                    grafías dudosas<br>
+                    con Tipika
+                </h1>
+
+                <p>
+                    Únete a miles de estudiantes que ya están
+                    mejorando su escritura con lecciones y retos diarios.
+                </p>
+
+            </div>
+
+            <!-- DERECHA -->
+
+            <div class="formulario">
+
+                <h2>Iniciar sesión</h2>
+
+                <p class="subtitulo">
+                    Ingresa a tu cuenta para continuar
+                </p>
+
+                <form id="loginForm">
+
+                    <label>Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="loginCorreo"
+                        placeholder="Ej. usuario@gmail.com"
+                        required>
+
+                    <label>Contraseña</label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Ingresa tu contraseña"
+                        required>
+
+                    <button type="submit">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <div class="cambiar">
+
+                    ¿No tienes una cuenta?
+
+                    <br>
+
+                    <span id="irRegistro">
+                        Crear cuenta
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

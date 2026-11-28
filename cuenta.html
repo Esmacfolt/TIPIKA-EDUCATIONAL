@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIPIKA - Mi cuenta</title>
+    <link rel="icon" type="image/png" href="PESTANA T.png">
+    <link rel="shortcut icon" type="image/png" href="PESTANA T.png">
+    <link rel="apple-touch-icon" href="PESTANA T.png">
+    <link rel="stylesheet" href="logros.css">
+    <script defer src="logros.js"></script>
+
+    <link rel="stylesheet" href="racha.css">
+    <link rel="stylesheet" href="cuenta.css">
+    <script defer src="racha.js"></script>
+    <script defer src="cuenta.js"></script>
+    <link rel="stylesheet" href="animaciones_botones.css">
+    <script defer src="animaciones_botones.js"></script>
+</head>
+<body>
+
+<header class="topbar-cuenta">
+    <div class="logo-zona">
+        <a href="inicio.html" aria-label="Ir al inicio de TIPIKA">
+            <img src="TIPIKA SUPERIOR IZQUIERDA.png" alt="TIPIKA">
+        </a>
+    </div>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="reto_diario.html">Reto diario</a>
+        <a href="logros.html">Logros</a>
+    </nav>
+
+    <div class="usuario-zona">
+        <div class="racha-wrapper" id="rachaWrapper">
+            <button type="button" class="racha" id="rachaTopbar" aria-label="Ver progreso de racha diaria">
+                <img src="LOGO_RACHA.png" alt="Fuego de racha" class="icono-racha-btn">
+                <span class="texto-racha-btn">0 / D</span>
+            </button>
+            <div class="popover-racha" id="popoverRacha" role="tooltip"></div>
+        </div>
+
+        <a href="cuenta.html" class="avatar avatar-topbar-cuenta activo-cuenta" title="Mi cuenta" aria-label="Mi cuenta">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="32" cy="23" r="11" fill="#FFFFFF"/>
+                <path d="M13 53C13 42.5 21.5 36 32 36C42.5 36 51 42.5 51 53" fill="#FFFFFF"/>
+            </svg>
+        </a>
+    </div>
+</header>
+
+<main class="contenedor-cuenta">
+
+    <!-- COLUMNA IZQUIERDA -->
+    <section class="columna-izquierda-cuenta">
+
+        <!-- TARJETA PRINCIPAL DE PERFIL -->
+        <article class="card-perfil-principal">
+            <div class="avatar-perfil-grande" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="35" r="17" fill="#FFFFFF"/>
+                    <path d="M20 82C20 65.5 33.4 55 50 55C66.6 55 80 65.5 80 82C80 85.3 77.3 88 74 88H26C22.7 88 20 85.3 20 82Z" fill="#FFFFFF"/>
+                </svg>
+            </div>
+
+            <div class="info-perfil-principal">
+                <h1 id="perfilNombre">Mi cuenta</h1>
+                <p class="subtitulo-perfil" id="perfilSubtitulo">Cuenta vinculada</p>
+
+                <div class="pills-perfil-resumen">
+                    <div class="pill-dato-perfil">
+                        <span class="pill-dato-titulo">Nivel</span>
+                        <span class="pill-dato-valor" id="perfilNivel">1</span>
+                    </div>
+
+                    <div class="pill-dato-perfil">
+                        <span class="pill-dato-titulo">Racha</span>
+                        <span class="pill-dato-valor" id="perfilRachaPill">0</span>
+                    </div>
+
+                    <div class="pill-dato-perfil">
+                        <span class="pill-dato-titulo">Puntos</span>
+                        <span class="pill-dato-valor" id="perfilPuntos">0</span>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- FILA INTERMEDIA: TARJETA RACHA GRANDE + 3 BOTONES DE ACCIÓN -->
+        <div class="fila-racha-acciones">
+
+            <article class="card-racha-destacada" aria-label="Días de racha actuales">
+                <span class="numero-racha-gigante" id="rachaGigante">0</span>
+                <svg class="llama-racha-gigante" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M68 6C71 29 55 43 44 54C31 67 22 80 22 97C22 118 39 135 61 135C84 135 101 117 101 93C101 76 92 61 81 49C79 62 71 70 62 73C71 56 77 33 68 6Z" fill="#E32626"/>
+                    <path d="M22 62C12 75 6 89 6 105C6 124 20 137 39 137C31 129 27 118 27 106C27 91 33 78 42 68C34 69 27 67 22 62Z" fill="#E32626"/>
+                </svg>
+            </article>
+
+            <div class="grupo-botones-perfil">
+                <button type="button" class="btn-accion-cuenta btn-compartir" id="btnCompartirPerfil">
+                    <span>Compartir perfil</span>
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M18 6L28 15.5L18 25V19C10.5 19 6.5 21.5 4 26C5.2 17.5 9.8 12.2 18 12V6Z" fill="#FFFFFF"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="btn-accion-cuenta btn-invitar" id="btnInvitarAmigos">
+                    <span>Invitar amigos</span>
+                    <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="12" cy="8.5" r="4.5" stroke="#FFFFFF" stroke-width="2.2"/>
+                        <path d="M4.5 23C4.5 18.5 7.8 15.5 12 15.5C16.2 15.5 19.5 18.5 19.5 23H4.5Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+                        <circle cx="24.5" cy="9.5" r="4" stroke="#FFFFFF" stroke-width="2.2"/>
+                        <path d="M18.5 23C18.8 19.2 21.4 16.5 24.8 16.5C28.3 16.5 31 19.2 31.3 23H18.5Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="btn-accion-cuenta btn-anadir" id="btnAnadirAmistad">
+                    <span>Añadir amistad</span>
+                    <svg viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="13" cy="9" r="5" stroke="#FFFFFF" stroke-width="2.4"/>
+                        <path d="M4.5 24.5C4.5 19.5 8.2 16.5 13 16.5C17.8 16.5 21.5 19.5 21.5 24.5H4.5Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M25.5 10V18M21.5 14H29.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="btn-accion-cuenta btn-cerrar-sesion" id="btnCerrarSesion">
+                    <span>Cerrar sesión</span>
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M13 6H8C6.9 6 6 6.9 6 8V24C6 25.1 6.9 26 8 26H13" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 11L26 16L20 21" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M25 16H12" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- TARJETA INFERIOR DE REGALO POR INVITACIONES -->
+        <article class="card-regalo-invitacion" id="cardRegaloInvitacion">
+            <div class="icono-regalo-caja" aria-hidden="true">
+                <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-10 48 48)">
+                        <path d="M46 27C38 15 24 14 23 23C22 30 35 30 46 27Z" fill="#FACC15" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M50 27C58 15 72 14 73 23C74 30 61 30 50 27Z" fill="#FACC15" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
+                        <rect x="14" y="28" width="68" height="14" rx="4" fill="#DC2626" stroke="#1E1B18" stroke-width="3.5"/>
+                        <rect x="19" y="42" width="58" height="40" rx="5" fill="#B91C1C" stroke="#1E1B18" stroke-width="3.5"/>
+                        <rect x="42" y="28" width="12" height="54" fill="#FACC15" stroke="#1E1B18" stroke-width="3.5"/>
+                        <circle cx="28" cy="54" r="1.8" fill="#FCA5A5"/>
+                        <circle cx="67" cy="68" r="1.8" fill="#FCA5A5"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="texto-regalo-invitacion">
+                <p>Obtén 1 un regalo por cada persona que invites.</p>
+                <div class="barra-regalos-estado" id="estadoRegalosBanner"></div>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- COLUMNA DERECHA -->
+    <aside class="columna-derecha-cuenta">
+
+        <!-- BLOQUE SUPERIOR DE MÉTRICAS -->
+        <div class="grupo-metricas-cuenta">
+            <div class="card-metrica-blanca">
+                <span class="metrica-valor-morado" id="statDiasRacha">0</span>
+                <span class="metrica-label-coral">Días de racha</span>
+            </div>
+
+            <div class="card-metrica-blanca">
+                <span class="metrica-valor-morado" id="statLogros">0</span>
+                <span class="metrica-label-coral">Logros</span>
+            </div>
+        </div>
+
+        <!-- BLOQUE INTERMEDIO DE MÉTRICAS -->
+        <div class="grupo-metricas-cuenta">
+            <div class="card-metrica-blanca">
+                <span class="metrica-valor-morado" id="statEjercicios">0</span>
+                <span class="metrica-label-coral">Ejercicios</span>
+            </div>
+
+            <div class="card-metrica-blanca">
+                <span class="metrica-valor-morado" id="statPrecision">0%</span>
+                <span class="metrica-label-coral">Precisión</span>
+            </div>
+        </div>
+
+        <!-- TARJETA BLANCA DE AMIGOS -->
+        <section class="card-amigos-cuenta" aria-label="Lista de amigos">
+            <div class="cabecera-amigos">
+                <h2>Amigos</h2>
+                <span class="contador-amigos-pill" id="contadorAmigos">0</span>
+            </div>
+
+            <div class="lista-amigos-cuenta" id="listaAmigosCuenta"></div>
+        </section>
+
+    </aside>
+
+</main>
+
+<!-- MODAL: COMPARTIR PERFIL -->
+<div class="modal-cuenta-overlay oculto" id="modalCompartir" role="dialog" aria-modal="true" aria-labelledby="tituloModalCompartir">
+    <div class="modal-cuenta-caja">
+        <button type="button" class="btn-cerrar-modal" data-cerrar-modal="modalCompartir" aria-label="Cerrar">×</button>
+        <h2 id="tituloModalCompartir">Compartir perfil</h2>
+        <p class="modal-subtexto">Comparte tus avances de ortografía con tus compañeros o docentes.</p>
+
+        <div class="tarjeta-preview-compartir" id="previewTarjetaCompartir"></div>
+
+        <label class="label-input-modal" for="inputEnlacePerfil">Enlace de tu perfil</label>
+        <div class="fila-copiar-modal">
+            <input type="text" id="inputEnlacePerfil" readonly>
+            <button type="button" class="btn-modal-primario" id="btnCopiarEnlacePerfil">Copiar</button>
+        </div>
+
+        <div class="acciones-compartir-redes">
+            <button type="button" class="btn-modal-secundario" id="btnCopiarResumenPerfil">📋 Copiar resumen</button>
+            <a href="#" target="_blank" rel="noopener" class="btn-modal-whatsapp" id="btnCompartirWhatsapp">WhatsApp</a>
+            <button type="button" class="btn-modal-nativo oculto" id="btnCompartirNativo">Compartir…</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: INVITAR AMIGOS -->
+<div class="modal-cuenta-overlay oculto" id="modalInvitar" role="dialog" aria-modal="true" aria-labelledby="tituloModalInvitar">
+    <div class="modal-cuenta-caja">
+        <button type="button" class="btn-cerrar-modal" data-cerrar-modal="modalInvitar" aria-label="Cerrar">×</button>
+        <h2 id="tituloModalInvitar">Invitar amigos</h2>
+        <p class="modal-subtexto">Por cada amigo que invites a practicar en TIPIKA recibirás <strong>1 regalo (+50 puntos)</strong>.</p>
+
+        <div class="caja-codigo-invitacion">
+            <span>Tu enlace de invitación</span>
+            <div class="fila-copiar-modal">
+                <input type="text" id="inputEnlaceInvitacion" readonly>
+                <button type="button" class="btn-modal-primario" id="btnCopiarInvitacion">Copiar</button>
+            </div>
+        </div>
+
+        <form id="formInvitarAmigo" class="form-modal-cuenta" novalidate>
+            <label class="label-input-modal" for="inputCorreoInvitacion">Enviar invitación por correo electrónico</label>
+            <div class="fila-copiar-modal">
+                <input type="email" id="inputCorreoInvitacion" placeholder="amigo@correo.com" required>
+                <button type="submit" class="btn-modal-lima">Invitar</button>
+            </div>
+        </form>
+
+        <div class="acciones-compartir-redes">
+            <a href="#" target="_blank" rel="noopener" class="btn-modal-whatsapp" id="btnInvitarWhatsapp">Invitar por WhatsApp</a>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: AÑADIR AMISTAD (SOLO CORREO ELECTRÓNICO) -->
+<div class="modal-cuenta-overlay oculto" id="modalAnadirAmistad" role="dialog" aria-modal="true" aria-labelledby="tituloModalAmistad">
+    <div class="modal-cuenta-caja">
+        <button type="button" class="btn-cerrar-modal" data-cerrar-modal="modalAnadirAmistad" aria-label="Cerrar">×</button>
+        <h2 id="tituloModalAmistad">Añadir amistad</h2>
+        <p class="modal-subtexto">Ingresa únicamente el correo electrónico de la persona que deseas agregar a tu lista de amigos.</p>
+
+        <form id="formAnadirAmistad" class="form-modal-cuenta" novalidate>
+            <label class="label-input-modal" for="inputCorreoAmistad">Correo electrónico</label>
+            <input
+                type="email"
+                id="inputCorreoAmistad"
+                class="input-correo-solo"
+                placeholder="ejemplo@correo.com"
+                autocomplete="email"
+                required>
+            <p class="mensaje-error-modal oculto" id="errorCorreoAmistad"></p>
+
+            <div class="fila-botones-form">
+                <button type="button" class="btn-modal-secundario" data-cerrar-modal="modalAnadirAmistad">Cancelar</button>
+                <button type="submit" class="btn-modal-lima">Añadir amigo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- NOTIFICACIÓN FLOTANTE -->
+<div class="toast-cuenta oculto" id="toastCuenta" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,445 @@
+/* ==========================================================================
+   TIPIKA - ESTILOS DE LA EVALUACIÓN FINAL («LA CRÓNICA DEL GUARDABOSQUES»)
+   ========================================================================== */
+
+.contenedor-final {
+    max-width: 1080px;
+}
+
+.tarjeta-cronica {
+    text-align: left;
+    padding: 38px 42px;
+}
+
+.encabezado-bloque-cronica {
+    margin-bottom: 24px;
+    border-bottom: 2px solid #eceaff;
+    padding-bottom: 20px;
+}
+
+.badge-bloque-cronica {
+    display: inline-block;
+    background: #e0fe52;
+    color: #1e1b4b;
+    font-size: 17px;
+    font-weight: 900;
+    padding: 7px 18px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.encabezado-bloque-cronica h2 {
+    margin-bottom: 10px;
+    font-size: 30px !important;
+}
+
+.texto-cronica-bloque {
+    background: #f8f8ff;
+    border: 2px solid #e2e0ff;
+    border-radius: 24px;
+    padding: 28px 32px;
+    font-size: 24px;
+    line-height: 2.2;
+    color: #0f172a;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.hueco-cronica {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 16px;
+    margin: 0 4px;
+    border-radius: 12px;
+    border: 3px dashed #6459e8;
+    background: #ffffff;
+    color: #5e54eb;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    vertical-align: baseline;
+    transition: all 0.2s ease;
+}
+
+.hueco-cronica:hover {
+    background: #eceaff;
+    transform: translateY(-1px);
+}
+
+.hueco-cronica.activo {
+    border-style: solid;
+    background: #6459e8;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(100, 89, 232, 0.3);
+}
+
+.hueco-cronica.completado {
+    border-style: solid;
+    border-color: #6459e8;
+    background: #eceaff;
+    color: #1e1b4b;
+}
+
+.hueco-cronica.activo.completado {
+    background: #6459e8;
+    color: #e0fe52;
+}
+
+.hueco-cronica.correcto {
+    border-style: solid;
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.hueco-cronica.incorrecto {
+    border-style: solid;
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #7f1d1d;
+}
+
+.hueco-num {
+    font-size: 16.5px;
+    opacity: 0.85;
+}
+
+/* BANCO DE PALABRAS */
+.banco-palabras-seccion {
+    background: #ffffff;
+    border: 2px solid #eceaff;
+    border-radius: 24px;
+    padding: 26px 28px;
+}
+
+.banco-palabras-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.banco-palabras-header h3 {
+    color: #1e1b4b;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.contador-seleccion-bloque {
+    background: #eceaff;
+    color: #5e54eb;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 7px 18px;
+    border-radius: 999px;
+}
+
+.grid-banco-palabras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.item-banco-palabra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 14px 18px;
+    transition: all 0.2s ease;
+}
+
+.item-banco-palabra.enfocado {
+    border-color: #6459e8;
+    background: #f3f1ff;
+    box-shadow: 0 6px 16px rgba(100, 89, 232, 0.14);
+}
+
+.item-banco-palabra.resuelto {
+    border-color: #c7d2fe;
+    background: #f8f8ff;
+}
+
+.num-item-banco {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #6459e8;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.par-fichas-banco {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.btn-ficha-banco {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-ficha-banco:hover:not(:disabled) {
+    border-color: #6459e8;
+    color: #5e54eb;
+    transform: translateY(-1px);
+}
+
+.btn-ficha-banco.seleccionada {
+    background: #6459e8;
+    border-color: #6459e8;
+    color: #ffffff;
+}
+
+.btn-ficha-banco.correcta {
+    background: #22c55e !important;
+    border-color: #16a34a !important;
+    color: #ffffff !important;
+}
+
+.btn-ficha-banco.incorrecta {
+    background: #ef4444 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+/* LISTA DE RETROALIMENTACIÓN DEL BLOQUE */
+.lista-solucionario-bloque {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    text-align: left;
+}
+
+.fila-solucion-item {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 22px;
+    line-height: 1.6;
+    color: #0f172a;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.fila-solucion-item.ok {
+    border-left: 5px solid #16a34a;
+}
+
+.fila-solucion-item.fail {
+    border-left: 5px solid #dc2626;
+}
+
+/* MODAL EMERGENTE DE GRADUACIÓN ORTOGRÁFICA */
+.modal-graduacion-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    animation: fadeModalGraduacion 0.28s ease forwards;
+}
+
+.modal-graduacion-overlay.oculto {
+    display: none;
+}
+
+@keyframes fadeModalGraduacion {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-graduacion-card {
+    background: #ffffff;
+    border-radius: 32px;
+    max-width: 620px;
+    width: 100%;
+    padding: 40px 36px;
+    text-align: center;
+    box-shadow: 0 24px 54px rgba(30, 27, 75, 0.35);
+    border: 4px solid #e0fe52;
+    animation: popModalGraduacion 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes popModalGraduacion {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-graduacion-trofeo {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 18px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #6459e8 0%, #847ce2 100%);
+    font-size: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 24px rgba(100, 89, 232, 0.3);
+}
+
+.modal-graduacion-card h2 {
+    color: #1e1b4b;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 14px;
+}
+
+.modal-graduacion-mensaje {
+    color: #1e293b;
+    font-size: 22px;
+    line-height: 1.65;
+    margin-bottom: 26px;
+}
+
+.modal-graduacion-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.dato-graduacion {
+    background: #f5f4ff;
+    border-radius: 18px;
+    padding: 18px 12px;
+}
+
+.dato-graduacion span {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.dato-graduacion strong {
+    color: #5e54eb;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+/* BOTONES DE ACCIÓN DEL MODAL FINAL */
+.modal-graduacion-acciones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-reintentar-final {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    border: 2px solid #d8d4ff;
+    background: #f5f4ff;
+    color: #5e54eb;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.btn-reintentar-final:hover {
+    background: #eceaff;
+    border-color: #6459e8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(100, 89, 232, 0.16);
+}
+
+.btn-reintentar-final:active {
+    transform: translateY(0);
+}
+
+.btn-ir-inicio-final {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 17px 34px;
+    border-radius: 999px;
+    border: 2px solid #e0fe52;
+    background: linear-gradient(135deg, #6459e8 0%, #5246e0 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(100, 89, 232, 0.36);
+    transition: all 0.22s ease;
+}
+
+.btn-ir-inicio-final:hover {
+    background: linear-gradient(135deg, #564ae2 0%, #4539d4 100%);
+    color: #e0fe52;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 28px rgba(100, 89, 232, 0.45);
+}
+
+.btn-ir-inicio-final:active {
+    transform: translateY(0) scale(0.99);
+}
+
+@media (max-width: 640px) {
+    .tarjeta-cronica {
+        padding: 24px 18px;
+    }
+    .texto-cronica-bloque {
+        padding: 20px;
+        font-size: 20px;
+    }
+    .modal-graduacion-resumen {
+        grid-template-columns: 1fr;
+    }
+    .modal-graduacion-acciones {
+        flex-direction: column;
+    }
+    .btn-reintentar-final,
+    .btn-ir-inicio-final {
+        width: 100%;
+    }
+}

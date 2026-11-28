@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIPIKA - Logros</title>
+    <link rel="icon" type="image/png" href="PESTANA T.png">
+    <link rel="shortcut icon" type="image/png" href="PESTANA T.png">
+    <link rel="apple-touch-icon" href="PESTANA T.png">
+    <link rel="stylesheet" href="logros.css">
+    <script defer src="logros.js"></script>
+
+    <link rel="stylesheet" href="racha.css">
+    <script defer src="racha.js"></script>
+    <link rel="stylesheet" href="animaciones_botones.css">
+    <script defer src="animaciones_botones.js"></script>
+</head>
+<body>
+
+<header class="topbar-logros">
+    <div class="logo-zona">
+        <img
+            src="TIPIKA SUPERIOR IZQUIERDA.png"
+            alt="TIPIKA">
+    </div>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="reto_diario.html">Reto diario</a>
+        <a href="logros.html" class="activo">Logros</a>
+    </nav>
+
+    <div class="usuario-zona">
+        <div class="racha-wrapper" id="rachaWrapper">
+            <button type="button" class="racha" id="rachaTopbar" aria-label="Ver progreso de racha diaria">
+                <img src="LOGO_RACHA.png" alt="Fuego de racha" class="icono-racha-btn">
+                <span class="texto-racha-btn">0 / D</span>
+            </button>
+            <div class="popover-racha" id="popoverRacha" role="tooltip"></div>
+        </div>
+
+        <a href="cuenta.html" class="avatar" title="Mi cuenta" aria-label="Ir a mi cuenta">
+            👤
+        </a>
+    </div>
+</header>
+
+<main class="contenedor-logros">
+
+    <!-- BANNER SUPERIOR IZQUIERDO -->
+    <div class="cabecera-logros">
+        <h1>Logros</h1>
+        <svg class="icono-trofeo-banner" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 11H46V27C46 34.7 39.7 41 32 41C24.3 41 18 34.7 18 27V11Z" fill="#FACC15"/>
+            <path d="M18 15H10.5C10.5 23 14 28.5 19.5 30" stroke="#FACC15" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M46 15H53.5C53.5 23 50 28.5 44.5 30" stroke="#FACC15" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="28" y="40" width="8" height="10" fill="#FACC15"/>
+            <rect x="20" y="49" width="24" height="6" rx="2.5" fill="#EAB308"/>
+        </svg>
+    </div>
+
+    <!-- TARJETAS DE RESUMEN -->
+    <section class="resumen-logros-grid" aria-label="Resumen de logros">
+        <article class="card-stat-logro">
+            <span class="stat-numero-logro" id="contadorDesbloqueados">0</span>
+            <span class="stat-label-logro">Desbloqueados</span>
+        </article>
+
+        <article class="card-stat-logro">
+            <span class="stat-numero-logro" id="contadorEnProgreso">0</span>
+            <span class="stat-label-logro">En progreso</span>
+        </article>
+
+        <article class="card-stat-logro">
+            <span class="stat-numero-logro" id="contadorTotales">24</span>
+            <span class="stat-label-logro">Totales</span>
+        </article>
+    </section>
+
+    <!-- LOGROS DESBLOQUEADOS -->
+    <section class="seccion-logros" id="seccionDesbloqueados">
+        <div class="barra-titulo-logros">
+            <h2>Logros desbloqueados</h2>
+
+            <div class="filtros-logros" role="group" aria-label="Filtrar logros">
+                <button type="button" class="btn-filtro-logro activo" data-filtro="todos">Todos</button>
+                <button type="button" class="btn-filtro-logro" data-filtro="modulos">Módulos</button>
+                <button type="button" class="btn-filtro-logro" data-filtro="retos">Retos diarios</button>
+                <button type="button" class="btn-filtro-logro" data-filtro="racha">Racha y combos</button>
+                <button type="button" class="btn-filtro-logro" data-filtro="desbloqueados">Desbloqueados</button>
+                <button type="button" class="btn-filtro-logro" data-filtro="progreso">En progreso</button>
+            </div>
+        </div>
+
+        <div class="grid-logros" id="gridLogrosDesbloqueados"></div>
+    </section>
+
+    <!-- LOGROS EN PROGRESO -->
+    <section class="seccion-logros" id="seccionEnProgreso">
+        <div class="barra-titulo-logros">
+            <h2>Logros en progreso</h2>
+        </div>
+
+        <div class="grid-logros" id="gridLogrosEnProgreso"></div>
+    </section>
+
+</main>
+
+</body>
+</html>

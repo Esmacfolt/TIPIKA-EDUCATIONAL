@@ -1,0 +1,827 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #b0aed5;
+    min-height: 100vh;
+    color: #0f172a;
+}
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+.topbar-cuenta {
+    height: 90px;
+    background: #6459e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 36px;
+}
+
+.logo-zona img {
+    height: 60px;
+    display: block;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+    padding-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #e0fe52;
+}
+
+.usuario-zona {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avatar:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 6px 16px rgba(24, 20, 72, 0.25);
+}
+
+.avatar-topbar-cuenta {
+    background: #38bdf8;
+    padding: 7px;
+    box-shadow: 0 0 0 3px #e0fe52;
+}
+
+.avatar-topbar-cuenta svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================================
+   LAYOUT PRINCIPAL EN 2 COLUMNAS
+   ========================================================= */
+.contenedor-cuenta {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 34px 48px 48px;
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    gap: 34px;
+    align-items: stretch;
+}
+
+.columna-izquierda-cuenta,
+.columna-derecha-cuenta {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* =========================================================
+   TARJETA SUPERIOR IZQUIERDA (PERFIL)
+   ========================================================= */
+.card-perfil-principal {
+    background: #6f66e8;
+    border-radius: 34px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 10px 24px rgba(62, 58, 108, 0.16);
+}
+
+.avatar-perfil-grande {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: #bfe018;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 16px;
+}
+
+.avatar-perfil-grande svg {
+    width: 100%;
+    height: 100%;
+}
+
+.info-perfil-principal {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-perfil-principal h1 {
+    color: #ffffff;
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    word-break: break-word;
+}
+
+.subtitulo-perfil {
+    color: #eef0ff;
+    font-size: 15.5px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.pills-perfil-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.pill-dato-perfil {
+    background: #e5e7f7;
+    border-radius: 999px;
+    padding: 8px 24px;
+    min-width: 104px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.pill-dato-titulo {
+    color: #1e293b;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.pill-dato-valor {
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+/* =========================================================
+   FILA INTERMEDIA: TARJETA RACHA + 3 BOTONES
+   ========================================================= */
+.fila-racha-acciones {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.card-racha-destacada {
+    background: #ea757c;
+    border-radius: 30px;
+    padding: 16px 20px 16px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    min-height: 186px;
+    box-shadow: 0 10px 22px rgba(185, 62, 72, 0.16);
+}
+
+.numero-racha-gigante {
+    color: #ffffff;
+    font-size: 112px;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -3px;
+    z-index: 2;
+}
+
+.llama-racha-gigante {
+    width: 138px;
+    height: 160px;
+    flex-shrink: 0;
+    margin-right: -6px;
+    margin-bottom: -14px;
+    z-index: 1;
+}
+
+.grupo-botones-perfil {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.btn-accion-cuenta {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 22px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(62, 58, 108, 0.15);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-accion-cuenta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(62, 58, 108, 0.24);
+    filter: brightness(1.03);
+}
+
+.btn-accion-cuenta:active {
+    transform: translateY(0);
+}
+
+.btn-accion-cuenta svg {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.btn-compartir {
+    background: #fa898b;
+}
+
+.btn-invitar {
+    background: #5e54eb;
+}
+
+.btn-anadir {
+    background: #bfe018;
+}
+
+.btn-cerrar-sesion {
+    background: #dc2626;
+}
+
+.btn-cerrar-sesion:hover {
+    background: #b91c1c;
+}
+
+/* =========================================================
+   TARJETA INFERIOR DE REGALO POR INVITAR
+   ========================================================= */
+.card-regalo-invitacion {
+    background: #847ce2;
+    border-radius: 34px;
+    padding: 22px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+    box-shadow: 0 10px 24px rgba(62, 58, 108, 0.14);
+}
+
+.icono-regalo-caja {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+}
+
+.icono-regalo-caja svg {
+    width: 100%;
+    height: 100%;
+}
+
+.texto-regalo-invitacion p {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.barra-regalos-estado {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-regalos-ganados {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+}
+
+.btn-reclamar-regalo {
+    background: #e0fe52;
+    color: #1e1b4b;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.18s ease;
+}
+
+.btn-reclamar-regalo:hover {
+    transform: scale(1.04);
+}
+
+/* =========================================================
+   COLUMNA DERECHA: TARJETAS DE MÉTRICAS Y AMIGOS
+   ========================================================= */
+.grupo-metricas-cuenta {
+    background: #847ce2;
+    border-radius: 30px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    box-shadow: 0 10px 22px rgba(62, 58, 108, 0.14);
+}
+
+.card-metrica-blanca {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 20px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 112px;
+}
+
+.metrica-valor-morado {
+    color: #5e54eb;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.metrica-label-coral {
+    color: #fa6c6c;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+/* TARJETA DE AMIGOS */
+.card-amigos-cuenta {
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 22px 26px 26px;
+    flex: 1;
+    box-shadow: 10px 10px 0px #3f6d9c;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera-amigos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.cabecera-amigos h2 {
+    color: #5e54eb;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.contador-amigos-pill {
+    background: #eceaff;
+    color: #5e54eb;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.lista-amigos-cuenta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 245px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.fila-amigo-pill {
+    border-radius: 999px;
+    padding: 10px 22px 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.18s ease;
+}
+
+.fila-amigo-pill:hover {
+    transform: translateX(3px);
+}
+
+.fila-amigo-pill.estilo-lima {
+    background: #bfe018;
+}
+
+.fila-amigo-pill.estilo-morado {
+    background: #5e54eb;
+}
+
+.amigo-info-izq {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.amigo-avatar-circulo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.amigo-avatar-circulo svg {
+    width: 34px;
+    height: 34px;
+}
+
+.amigo-textos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.amigo-nombre {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.amigo-correo-sub {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.amigo-racha-der {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.amigo-racha-der svg {
+    width: 24px;
+    height: 28px;
+}
+
+.amigo-racha-numero {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.btn-eliminar-amigo {
+    background: rgba(255, 255, 255, 0.22);
+    border: none;
+    color: #ffffff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    opacity: 0.75;
+    transition: opacity 0.18s ease, background 0.18s ease;
+}
+
+.btn-eliminar-amigo:hover {
+    opacity: 1;
+    background: rgba(220, 38, 38, 0.85);
+}
+
+.estado-amigos-vacio {
+    background: #f4f4fb;
+    border-radius: 22px;
+    padding: 22px;
+    text-align: center;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   MODALES INTERACTIVOS
+   ========================================================= */
+.modal-cuenta-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 20, 68, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 3000;
+}
+
+.modal-cuenta-caja {
+    background: #ffffff;
+    border-radius: 32px;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px 30px;
+    position: relative;
+    box-shadow: 0 24px 48px rgba(24, 20, 72, 0.34);
+    animation: modalEntrada 0.24s ease;
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.btn-cerrar-modal {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cerrar-modal:hover {
+    background: #e2e8f0;
+}
+
+.modal-cuenta-caja h2 {
+    color: #5e54eb;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.modal-subtexto {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+.tarjeta-preview-compartir {
+    background: linear-gradient(135deg, #6459e8 0%, #847ce2 100%);
+    color: #ffffff;
+    border-radius: 22px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.tarjeta-preview-compartir strong {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.tarjeta-preview-compartir span {
+    font-size: 13.5px;
+    color: #eef0ff;
+}
+
+.label-input-modal {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.fila-copiar-modal {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.fila-copiar-modal input,
+.input-correo-solo {
+    flex: 1;
+    width: 100%;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 11px 14px;
+    font-size: 15px;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.fila-copiar-modal input:focus,
+.input-correo-solo:focus {
+    border-color: #6459e8;
+}
+
+.btn-modal-primario,
+.btn-modal-lima,
+.btn-modal-secundario,
+.btn-modal-whatsapp,
+.btn-modal-nativo {
+    border: none;
+    border-radius: 16px;
+    padding: 11px 18px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.btn-modal-primario {
+    background: #6459e8;
+    color: #ffffff;
+}
+
+.btn-modal-lima {
+    background: #bfe018;
+    color: #1e293b;
+}
+
+.btn-modal-secundario {
+    background: #eef0ff;
+    color: #4338ca;
+}
+
+.btn-modal-whatsapp {
+    background: #22c55e;
+    color: #ffffff;
+}
+
+.btn-modal-nativo {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.acciones-compartir-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.caja-codigo-invitacion {
+    background: #f6f6fc;
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.caja-codigo-invitacion > span {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.caja-codigo-invitacion .fila-copiar-modal {
+    margin-bottom: 0;
+}
+
+.fila-botones-form {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.mensaje-error-modal {
+    color: #dc2626;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.toast-cuenta {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e1b4b;
+    color: #ffffff;
+    border: 2px solid #e0fe52;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    z-index: 4000;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1080px) {
+    .contenedor-cuenta {
+        grid-template-columns: 1fr;
+        padding: 26px 24px 42px;
+    }
+}
+
+@media (max-width: 780px) {
+    .topbar-cuenta {
+        height: auto;
+        padding: 14px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    .card-perfil-principal {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .pills-perfil-resumen {
+        justify-content: center;
+    }
+
+    .fila-racha-acciones {
+        grid-template-columns: 1fr;
+    }
+}

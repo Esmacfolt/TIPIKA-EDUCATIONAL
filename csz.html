@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIPIKA - C/S/Z</title>
+    <link rel="icon" type="image/png" href="PESTANA T.png">
+    <link rel="shortcut icon" type="image/png" href="PESTANA T.png">
+    <link rel="apple-touch-icon" href="PESTANA T.png">
+    <link rel="stylesheet" href="logros.css">
+    <script defer src="logros.js"></script>
+
+<link rel="stylesheet" href="csz.css">
+<link rel="stylesheet" href="csz_intro.css">
+<link rel="stylesheet" href="actividades_extras.css">
+<script defer src="racha.js"></script>
+<script defer src="csz.js"></script>
+
+    <link rel="stylesheet" href="animaciones_botones.css">
+    <script defer src="animaciones_botones.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+
+    <div class="logo">
+        <img
+        src="TIPIKA SUPERIOR IZQUIERDA.png"
+        alt="Tipika">
+    </div>
+
+    <nav>
+
+        <a href="inicio.html">Inicio</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="reto_diario.html">Reto diario</a>
+        <a href="logros.html">Logros</a>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- PANTALLA EXPLICATIVA PREVIA A LA ACTIVIDAD DEL MÓDULO C/S/Z -->
+    <section id="vistaIntroModulo" class="vista-intro-modulo" aria-labelledby="tituloIntroModulo">
+
+        <div class="intro-barra-superior">
+            <button
+                type="button"
+                class="btn-volver"
+                onclick="window.location.href='inicio.html'"
+                title="Volver a inicio"
+                aria-label="Volver a inicio">
+                ←
+            </button>
+
+            <div class="intro-cabecera-pildora">
+                <div class="intro-cabecera-izq">
+                    <span class="intro-badge-modulo">Módulo C / S / Z</span>
+                    <h1 id="tituloIntroModulo">Fundamentos ortográficos antes de practicar</h1>
+                </div>
+                <span class="intro-indicador-paso" id="indicadorPasoIntro">Regla 1 de 3</span>
+            </div>
+        </div>
+
+        <div class="contenedor-letras-modulo">
+
+            <!-- PASO 1: USO DE LA C -->
+            <article class="card-explicacion-letra" id="cardLetraC">
+                <div class="encabezado-letra-card">
+                    <div class="emblema-letra" aria-hidden="true">C</div>
+                    <div class="titulos-letra-card">
+                        <span class="etiqueta-seccion">Primera grafía del módulo</span>
+                        <h2>Uso de la C</h2>
+                    </div>
+                </div>
+
+                <div class="grid-bloques-letra">
+                    <div class="bloque-info-letra">
+                        <h3>Confusión C / S / Z</h3>
+                        <p>
+                            La tríada <strong>c, s, z</strong> constituye la principal fuente de errores ortográficos en Hispanoamérica debido al <strong>seseo</strong>, rasgo dialectal plenamente culto que unifica estas tres letras en el fonema /s/ cuando <em>c</em> precede a <em>e</em> o <em>i</em>. Distinguirlas exige observar la estructura de la palabra y sus derivados.
+                        </p>
+                    </div>
+
+                    <div class="bloque-info-letra bloque-uso">
+                        <h3>Reglas de uso de la C</h3>
+                        <p>
+                            Se escribe <strong>c</strong> en los plurales y derivados de palabras que en singular terminan en <strong>z</strong> (<em>lápiz → lápices</em>; <em>feliz → felicidad</em>; <em>cruz → cruzar</em>); en los diminutivos terminados en <strong>-cito</strong>, <strong>-cita</strong>, <strong>-cillo</strong>, <strong>-cilla</strong> cuando la palabra base no termina en <em>s</em> (<em>pez → pececito</em>; <em>flor → florecilla</em>, frente a <em>casa → casita</em>); y en los verbos terminados en <strong>-ceder</strong>, <strong>-cender</strong>, <strong>-cibir</strong>, <strong>-cidir</strong> (<em>conceder</em>, <em>encender</em>, <em>recibir</em>, <em>decidir</em>).
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PASO 2: USO DE LA S -->
+            <article class="card-explicacion-letra oculto" id="cardLetraS">
+                <div class="encabezado-letra-card">
+                    <div class="emblema-letra emblema-s" aria-hidden="true">S</div>
+                    <div class="titulos-letra-card">
+                        <span class="etiqueta-seccion">Segunda grafía del módulo</span>
+                        <h2>Uso de la S</h2>
+                    </div>
+                </div>
+
+                <div class="grid-bloques-letra">
+                    <div class="bloque-info-letra">
+                        <h3>Confusión C / S / Z</h3>
+                        <p>
+                            La tríada <strong>c, s, z</strong> constituye la principal fuente de errores ortográficos en Hispanoamérica debido al <strong>seseo</strong>, rasgo dialectal plenamente culto que unifica estas tres letras en el fonema /s/ cuando <em>c</em> precede a <em>e</em> o <em>i</em>. Distinguirlas exige observar la estructura de la palabra y sus derivados.
+                        </p>
+                    </div>
+
+                    <div class="bloque-info-letra bloque-uso">
+                        <h3>Reglas de uso de la S</h3>
+                        <p>
+                            Se escribe <strong>s</strong> en los gentilicios terminados en <strong>-és</strong>, <strong>-esa</strong>, <strong>-ense</strong> (<em>francés</em>, <em>cordobesa</em>, <em>canadiense</em>, excepto <em>vasco/vascuence</em>); en las palabras terminadas en <strong>-sión</strong> cuando pertenecen a una familia con palabras acabadas en <strong>-so</strong>, <strong>-sor</strong>, <strong>-sivo</strong>, <strong>-sible</strong> (<em>confeso → confesión</em>; <em>agredir/agresor → agresión</em>; <em>visible → visión</em>); y en los prefijos <strong>des-</strong>, <strong>dis-</strong>, <strong>semi-</strong>, <strong>sub-</strong>, <strong>super-</strong>.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PASO 3: USO DE LA Z -->
+            <article class="card-explicacion-letra oculto" id="cardLetraZ">
+                <div class="encabezado-letra-card">
+                    <div class="emblema-letra emblema-z" aria-hidden="true">Z</div>
+                    <div class="titulos-letra-card">
+                        <span class="etiqueta-seccion">Tercera grafía del módulo</span>
+                        <h2>Uso de la Z</h2>
+                    </div>
+                </div>
+
+                <div class="grid-bloques-letra">
+                    <div class="bloque-info-letra">
+                        <h3>Confusión C / S / Z</h3>
+                        <p>
+                            La tríada <strong>c, s, z</strong> constituye la principal fuente de errores ortográficos en Hispanoamérica debido al <strong>seseo</strong>, rasgo dialectal plenamente culto que unifica estas tres letras en el fonema /s/ cuando <em>c</em> precede a <em>e</em> o <em>i</em>. Distinguirlas exige observar la estructura de la palabra y sus derivados.
+                        </p>
+                    </div>
+
+                    <div class="bloque-info-letra bloque-uso">
+                        <h3>Reglas de uso de la Z</h3>
+                        <p>
+                            Se escribe <strong>z</strong> ante las vocales <strong>a</strong>, <strong>o</strong>, <strong>u</strong> para representar el sonido /s/ en raíces etimológicas (<em>zapato</em>, <em>zorro</em>, <em>azúcar</em>); en los adjetivos agudos terminados en <strong>-az</strong> (<em>capaz</em>, <em>audaz</em>, <em>veloz</em>); y en los sustantivos terminados en <strong>-azgo</strong> (<em>hallazgo</em>, <em>liderazgo</em>, <em>noviazgo</em>).
+                        </p>
+                    </div>
+                </div>
+            
+                <div class="bloque-video-modulo">
+                    <div class="video-modulo-cabecera">
+                        <div class="video-modulo-titulo-grupo">
+                            <span class="video-modulo-icono" aria-hidden="true">▶</span>
+                            <div>
+                                <h3>Video de apoyo: Uso correcto de C, S y Z</h3>
+                                <p class="video-modulo-subtitulo">Visualiza este breve video antes de iniciar la actividad.</p>
+                            </div>
+                        </div>
+                        <a
+                            href="https://youtu.be/Z6uotoxBRRY?si=TauJYMiX2Yd2ntwH"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="video-modulo-enlace-externo">
+                            Ver en YouTube ↗
+                        </a>
+                    </div>
+
+                    <div class="video-responsive-wrapper">
+                        <iframe
+                            id="iframeVideoModulo"
+                            src="https://www.youtube-nocookie.com/embed/Z6uotoxBRRY?rel=0"
+                            title="Video explicativo Módulo C, S y Z - TIPIKA"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="intro-acciones-modulo">
+            <button type="button" id="btnAnteriorLetra" class="btn-paso-anterior oculto">
+                <span>← Anterior: Uso de la C</span>
+            </button>
+
+            <button type="button" id="btnSiguienteLetra" class="btn-paso-siguiente">
+                <span>Siguiente: Uso de la S →</span>
+            </button>
+
+            <button type="button" id="btnIniciarActividadModulo" class="btn-empezar btn-iniciar-modulo oculto">
+                <span>¡Pongamos a prueba lo aprendido!</span>
+                <span class="triangulo-play" aria-hidden="true">▶</span>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- ACTIVIDAD INTERACTIVA DEL MÓDULO C/S/Z -->
+    <div id="vistaActividadModulo" class="oculto">
+
+        <section class="barra-superior">
+
+            <button
+            class="btn-volver"
+            onclick="window.location.href='inicio.html'">
+
+                ←
+
+            </button>
+
+            <div class="progreso">
+
+                <div class="cabecera-progreso">
+
+                    <span id="contador">
+                        Pregunta 1 de 9
+                    </span>
+
+                    <span id="porcentaje">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="barra">
+
+                    <div id="barraInterna"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="contenedor">
+
+            <div class="tarjeta">
+
+                <h2 id="tituloConsigna">
+                    ELIGE LA OPCIÓN CORRECTA
+                </h2>
+
+                <p id="subconsigna" class="subconsigna-pregunta oculto"></p>
+
+                <div id="enunciadoCajitaWrapper" class="enunciado-cajita-wrapper">
+                    <h3 id="pregunta" class="cajita-enunciado-pregunta"></h3>
+                    <p id="definicionDebajoCajita" class="definicion-debajo-cajita oculto"></p>
+                </div>
+
+                <div id="opciones"></div>
+
+            </div>
+
+            <div
+            id="panelResultado"
+            class="panel oculto">
+
+                <h2 id="tituloResultado"></h2>
+
+                <p id="explicacion"></p>
+
+                <div id="fraseCorrectaBox" class="frase-correcta-destacada oculto"></div>
+
+                <div id="imagenResultadoBox" class="imagen-retroalimentacion-box oculto"></div>
+
+            </div>
+
+        </section>
+
+        <div class="acciones">
+
+            <button
+            id="btnAceptar"
+            disabled>
+
+                Aceptar
+
+            </button>
+
+            <button
+            id="btnContinuar"
+            class="oculto">
+
+                Continuar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

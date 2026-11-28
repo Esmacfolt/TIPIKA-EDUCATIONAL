@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIPIKA - Evaluación Final Integrada</title>
+    <link rel="icon" type="image/png" href="PESTANA T.png">
+    <link rel="shortcut icon" type="image/png" href="PESTANA T.png">
+    <link rel="apple-touch-icon" href="PESTANA T.png">
+
+    <link rel="stylesheet" href="logros.css">
+    <script defer src="logros.js"></script>
+
+    <link rel="stylesheet" href="gj.css">
+    <link rel="stylesheet" href="gj_intro.css">
+    <link rel="stylesheet" href="final.css">
+
+    <script defer src="racha.js"></script>
+    <script defer src="final.js"></script>
+
+    <link rel="stylesheet" href="animaciones_botones.css">
+    <script defer src="animaciones_botones.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">
+        <img src="TIPIKA SUPERIOR IZQUIERDA.png" alt="Tipika">
+    </div>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="reto_diario.html">Reto diario</a>
+        <a href="logros.html">Logros</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PANTALLA INTRODUCTORIA DE LA EVALUACIÓN FINAL -->
+    <section id="vistaIntroModulo" class="vista-intro-modulo" aria-labelledby="tituloIntroFinal">
+
+        <div class="intro-barra-superior">
+            <button
+                type="button"
+                class="btn-volver"
+                onclick="window.location.href='inicio.html'"
+                title="Volver a inicio"
+                aria-label="Volver a inicio">
+                ←
+            </button>
+
+            <div class="intro-cabecera-pildora">
+                <div class="intro-cabecera-izq">
+                    <span class="intro-badge-modulo">Actividad Final · Prueba Suprema</span>
+                    <h1 id="tituloIntroFinal">«La Crónica del Guardabosques»</h1>
+                </div>
+                <span class="intro-indicador-paso">27 espacios</span>
+            </div>
+        </div>
+
+        <div class="contenedor-letras-modulo">
+            <article class="card-explicacion-letra">
+                <div class="encabezado-letra-card">
+                    <div class="emblema-letra" aria-hidden="true">🏆</div>
+                    <div class="titulos-letra-card">
+                        <span class="etiqueta-seccion">Evaluación Final Integrada</span>
+                        <h2>Consigna para el jugador</h2>
+                    </div>
+                </div>
+
+                <div class="grid-bloques-letra">
+                    <div class="bloque-info-letra">
+                        <h3>¿En qué consiste el desafío?</h3>
+                        <p>
+                            Lee esta historia completa y selecciona, desde el <strong>Banco de Palabras</strong> ubicado al final del texto, la grafía exacta que corresponde a cada uno de los <strong>27 espacios numerados</strong> según el sentido de la oración y las reglas ortográficas aprendidas.
+                        </p>
+                    </div>
+
+                    <div class="bloque-info-letra bloque-uso">
+                        <h3>Reglas integradas en esta prueba</h3>
+                        <p>
+                            Pondrás a prueba todo lo aprendido en <strong>B / V</strong> (pasados en <em>-aba/-ía</em>, secuencia irregular <em>-uv-</em>, <em>votar/botar</em>, <em>vienes/bienes</em>, <em>vaca/baca</em>), <strong>C / S / Z</strong> (<em>siento/ciento</em>, <em>cazar/casar</em>, <em>coser/cocer</em>, familia de <em>zapato</em> y cambio <em>z → c</em> en <em>empecé</em>), <strong>G / J</strong> (terminación <em>-aje</em> en <em>equipaje</em>, cambio <em>g → j</em> en <em>elijo</em> y <em>protejo</em>, e <em>ingerir</em>) y <strong>H</strong> (<em>¡Ah!</em>, <em>hielo</em>, <em>hecho/echo</em>, <em>huele</em> y pérdida de H en <em>óseo</em>).
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="intro-acciones-modulo">
+            <button type="button" id="btnIniciarActividadModulo" class="btn-empezar btn-iniciar-modulo">
+                <span>¡Comenzar Prueba Suprema!</span>
+                <span class="triangulo-play" aria-hidden="true">▶</span>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- ACTIVIDAD INTERACTIVA POR BLOQUES -->
+    <div id="vistaActividadModulo" class="oculto">
+
+        <section class="barra-superior">
+            <button
+                type="button"
+                class="btn-volver"
+                onclick="window.location.href='inicio.html'">
+                ←
+            </button>
+
+            <div class="progreso">
+                <div class="cabecera-progreso">
+                    <span id="contador">Bloque 1 de 3 · Espacios 1 al 9</span>
+                    <span id="porcentaje">0%</span>
+                </div>
+
+                <div class="barra">
+                    <div id="barraInterna"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contenedor contenedor-final">
+
+            <div class="tarjeta tarjeta-cronica">
+
+                <div class="encabezado-bloque-cronica">
+                    <span class="badge-bloque-cronica" id="badgeBloqueCronica">Bloque 1 — Saludos y deberes</span>
+                    <h2 id="tituloConsigna">PRUEBA SUPREMA: «LA CRÓNICA DEL GUARDABOSQUES»</h2>
+                    <p class="subconsigna-pregunta">
+                        Haz clic en un espacio numerado o elige directamente la ficha correcta en el <strong>Banco de Palabras</strong>:
+                    </p>
+                </div>
+
+                <!-- TEXTO NARRATIVO CON LOS ESPACIOS INTERACTIVOS -->
+                <div id="textoCronicaBloque" class="texto-cronica-bloque"></div>
+
+                <!-- BANCO DE PALABRAS DEL BLOQUE ACTUAL -->
+                <div class="banco-palabras-seccion">
+                    <div class="banco-palabras-header">
+                        <h3>Banco de Palabras</h3>
+                        <span id="contadorSeleccionBloque" class="contador-seleccion-bloque">0 / 9 completados</span>
+                    </div>
+                    <div id="gridBancoPalabras" class="grid-banco-palabras"></div>
+                </div>
+
+            </div>
+
+            <!-- PANEL DE RETROALIMENTACIÓN DEL BLOQUE -->
+            <div id="panelResultado" class="panel oculto">
+                <h2 id="tituloResultado"></h2>
+                <p id="explicacion"></p>
+                <div id="listaSolucionarioBloque" class="lista-solucionario-bloque"></div>
+            </div>
+
+        </section>
+
+        <div class="acciones">
+            <button id="btnAceptar" disabled>
+                Verificar bloque
+            </button>
+
+            <button id="btnContinuar" class="oculto">
+                Continuar
+            </button>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- MODAL EMERGENTE DE CIERRE AL COMPLETAR LOS 27 ESPACIOS -->
+<div id="modalGraduacionFinal" class="modal-graduacion-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="tituloModalGraduacion">
+    <div class="modal-graduacion-card">
+        <div class="modal-graduacion-trofeo">🏆</div>
+        <h2 id="tituloModalGraduacion">¡Graduación Ortográfica Completada!</h2>
+        <p class="modal-graduacion-mensaje">
+            Has superado con éxito el desafío definitivo integrando reglas de <strong>B/V</strong>, <strong>C/S/Z</strong>, <strong>G/J</strong>, <strong>usos de la H</strong>, mutaciones verbales y homófonos cotidianos.
+        </p>
+
+        <div class="modal-graduacion-resumen">
+            <div class="dato-graduacion">
+                <span>Aciertos totales</span>
+                <strong id="resumenAciertosFinal">27 / 27</strong>
+            </div>
+            <div class="dato-graduacion">
+                <span>Precisión</span>
+                <strong id="resumenPrecisionFinal">100%</strong>
+            </div>
+            <div class="dato-graduacion">
+                <span>Puntos ganados</span>
+                <strong id="resumenPuntosFinal">+270 pts</strong>
+            </div>
+        </div>
+
+        <div class="modal-graduacion-acciones">
+            <button type="button" id="btnReintentarFinal" class="btn-reintentar-final">
+                <span>↻ Volver a intentar</span>
+            </button>
+            <button type="button" id="btnVolverInicioFinal" class="btn-ir-inicio-final">
+                <span>Ir a Inicio</span>
+                <span aria-hidden="true">🏠</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

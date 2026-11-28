@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIPIKA - Estadísticas</title>
+    <link rel="icon" type="image/png" href="PESTANA T.png">
+    <link rel="shortcut icon" type="image/png" href="PESTANA T.png">
+    <link rel="apple-touch-icon" href="PESTANA T.png">
+    <link rel="stylesheet" href="logros.css">
+    <script defer src="logros.js"></script>
+
+    <link rel="stylesheet" href="estadisticas.css">
+    <link rel="stylesheet" href="racha.css">
+    <script defer src="racha.js"></script>
+    <script defer src="estadisticas.js"></script>
+    <link rel="stylesheet" href="animaciones_botones.css">
+    <script defer src="animaciones_botones.js"></script>
+</head>
+<body>
+
+<header class="topbar-estadisticas">
+    <div class="logo-zona">
+        <img
+            src="TIPIKA SUPERIOR IZQUIERDA.png"
+            alt="TIPIKA">
+    </div>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="estadisticas.html" class="activo">Estadísticas</a>
+        <a href="reto_diario.html">Reto diario</a>
+        <a href="logros.html">Logros</a>
+    </nav>
+
+    <div class="usuario-zona">
+        <div class="racha-wrapper" id="rachaWrapper">
+            <button type="button" class="racha" id="rachaTopbar" aria-label="Ver progreso de racha diaria">
+                <img src="LOGO_RACHA.png" alt="Fuego de racha" class="icono-racha-btn">
+                <span class="texto-racha-btn">0 / D</span>
+            </button>
+            <div class="popover-racha" id="popoverRacha" role="tooltip"></div>
+        </div>
+
+        <a href="cuenta.html" class="avatar" title="Mi cuenta" aria-label="Ir a mi cuenta">
+            👤
+        </a>
+    </div>
+</header>
+
+<main class="contenedor-estadisticas">
+
+    <!-- COLUMNA IZQUIERDA: TÍTULO PÍLDORA + PRECISIÓN POR MÓDULO -->
+    <div class="columna-izquierda">
+
+        <div class="cabecera-estadisticas">
+            <h1>Tus estadísticas</h1>
+            <p>Resumen de tu rendimiento ortográfico</p>
+        </div>
+
+        <div class="zona-tarjeta-precision">
+            <section class="tarjeta-precision">
+                <h2>Precisión por módulo</h2>
+
+                <div class="item-modulo">
+                    <div class="info-modulo">
+                        <span class="nombre-modulo">B / V</span>
+                        <span class="porcentaje-modulo" id="precBV">0%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-relleno relleno-bv" id="barraPrecBV"></div>
+                    </div>
+                </div>
+
+                <div class="item-modulo">
+                    <div class="info-modulo">
+                        <span class="nombre-modulo">C / S / Z</span>
+                        <span class="porcentaje-modulo" id="precCSZ">0%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-relleno relleno-csz" id="barraPrecCSZ"></div>
+                    </div>
+                </div>
+
+                <div class="item-modulo">
+                    <div class="info-modulo">
+                        <span class="nombre-modulo">G / J</span>
+                        <span class="porcentaje-modulo" id="precGJ">0%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-relleno relleno-gj" id="barraPrecGJ"></div>
+                    </div>
+                </div>
+
+                <div class="item-modulo">
+                    <div class="info-modulo">
+                        <span class="nombre-modulo">H</span>
+                        <span class="porcentaje-modulo" id="precH">0%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-relleno relleno-h" id="barraPrecH"></div>
+                    </div>
+                </div>
+
+                <div class="item-modulo">
+                    <div class="info-modulo">
+                        <span class="nombre-modulo">Evaluación Final</span>
+                        <span class="porcentaje-modulo" id="precFinal">0%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-relleno relleno-bv" id="barraPrecFinal" style="background: linear-gradient(90deg, #6459e8 0%, #bfe018 100%);"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- COLUMNA DERECHA: PANEL TRANSLÚCIDO CON LAS 4 MÉTRICAS -->
+    <aside class="columna-derecha">
+        <div class="panel-metricas">
+
+            <div class="card-resumen">
+                <h3>Ejercicios completados</h3>
+                <p class="valor-numero" id="ejerciciosCompletados">0</p>
+                <span class="subdato" id="detalleEjercicios">0 correctos · 0 incorrectos</span>
+            </div>
+
+            <div class="card-resumen">
+                <h3>Precisión media</h3>
+                <p class="valor-numero" id="precisionMedia">0%</p>
+                <span class="subdato" id="detallePrecision">0 de 0 correctas</span>
+            </div>
+
+            <div class="card-resumen">
+                <h3>Racha actual</h3>
+                <p class="valor-numero" id="rachaActual">0 Días</p>
+                <span class="subdato" id="recordRacha">Récord 0 días</span>
+            </div>
+
+            <div class="card-resumen">
+                <h3>Puntos</h3>
+                <p class="valor-numero" id="puntosTotales">0</p>
+                <span class="subdato" id="detallePuntos">+10 pts por acierto</span>
+            </div>
+
+        </div>
+    </aside>
+
+</main>
+
+</body>
+</html>

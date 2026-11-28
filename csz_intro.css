@@ -1,0 +1,636 @@
+/* ==========================================================================
+   TIPIKA - PANTALLA EXPLICATIVA PREVIA A LA ACTIVIDAD DE CADA MÓDULO
+   Mantiene la paleta oficial (#b0aed5, #6459e8, #e0fe52, #fa898b, #ffffff)
+   ========================================================================== */
+
+.vista-intro-modulo {
+    max-width: 1020px;
+    margin: 28px auto 56px;
+    padding: 0 24px;
+    animation: introModuloEntrada 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introModuloEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Barra superior de la vista explicativa: botón volver + píldora morada */
+.intro-barra-superior {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.intro-cabecera-pildora {
+    background: #6459e8;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 14px 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 10px 24px rgba(62, 58, 108, 0.18);
+    flex: 1;
+    min-width: 260px;
+}
+
+.intro-cabecera-izq {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.intro-badge-modulo {
+    background: #e0fe52;
+    color: #1e1b4b;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.intro-cabecera-pildora h1 {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.intro-indicador-paso {
+    background: rgba(255, 255, 255, 0.18);
+    color: #e0fe52;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Contenedor de tarjetas de letras del módulo */
+.contenedor-letras-modulo {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Tarjeta principal de cada letra */
+.card-explicacion-letra {
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 30px 34px;
+    box-shadow: 0 12px 28px rgba(62, 58, 108, 0.16);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    animation: tarjetaLetraCambio 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tarjetaLetraCambio {
+    from {
+        opacity: 0;
+        transform: translateX(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.encabezado-letra-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #eceaff;
+}
+
+.emblema-letra {
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #6459e8 0%, #847ce2 100%);
+    color: #e0fe52;
+    font-size: 34px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(100, 89, 232, 0.3);
+}
+
+.emblema-letra.emblema-v {
+    background: linear-gradient(135deg, #5e54eb 0%, #fa898b 100%);
+    color: #ffffff;
+}
+
+.titulos-letra-card .etiqueta-seccion {
+    display: inline-block;
+    background: #eceaff;
+    color: #5e54eb;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+.titulos-letra-card h2 {
+    color: #0f172a;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+/* Bloques de preguntas guía */
+.grid-bloques-letra {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.bloque-info-letra {
+    background: #f6f6fc;
+    border-left: 6px solid #6459e8;
+    border-radius: 22px;
+    padding: 20px 24px;
+}
+
+.bloque-info-letra.bloque-uso {
+    background: #f9fce8;
+    border-left-color: #bfe018;
+}
+
+.bloque-info-letra h3 {
+    color: #5e54eb;
+    font-size: 18.5px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.bloque-info-letra.bloque-uso h3 {
+    color: #365314;
+}
+
+.bloque-info-letra p {
+    color: #1e293b;
+    font-size: 16.5px;
+    line-height: 1.65;
+    font-weight: 500;
+    text-align: justify;
+}
+
+/* Zona inferior de botones de navegación entre letras y hacia la actividad */
+.intro-acciones-modulo {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-paso-anterior {
+    background: #ffffff;
+    color: #5e54eb;
+    border: 3px solid #6459e8;
+    border-radius: 999px;
+    padding: 15px 28px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 18px rgba(62, 58, 108, 0.14);
+}
+
+.btn-paso-siguiente {
+    background: #bfe018;
+    color: #1e1b4b;
+    border: 3px solid #6459e8;
+    border-radius: 999px;
+    padding: 16px 34px;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 24px rgba(100, 89, 232, 0.24);
+}
+
+.btn-iniciar-modulo {
+    background: #6459e8;
+    color: #ffffff;
+    border: 3px solid #e0fe52;
+    border-radius: 999px;
+    padding: 18px 38px;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: 0 12px 28px rgba(100, 89, 232, 0.36);
+}
+
+.btn-iniciar-modulo .triangulo-play {
+    color: #e0fe52;
+    font-size: 18px;
+}
+
+/* ==========================================================================
+   CAJITA UNIFICADA PARA TODAS LAS PREGUNTAS (ESTILO ___aca)
+   Blindada con !important frente a cualquier regla previa de bv.css
+   ========================================================================== */
+#vistaActividadModulo .tarjeta .subconsigna-pregunta,
+.tarjeta .subconsigna-pregunta,
+.subconsigna-pregunta {
+    color: #475569;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 auto 12px;
+    text-align: center;
+}
+
+#vistaActividadModulo .tarjeta .enunciado-cajita-wrapper,
+.tarjeta .enunciado-cajita-wrapper,
+.enunciado-cajita-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 10px auto 22px;
+    width: 100%;
+}
+
+/* Mismo estilo de cajita lavanda con borde discontinuo morado para todas las preguntas */
+#vistaActividadModulo .tarjeta #pregunta.cajita-enunciado-pregunta,
+.tarjeta #pregunta.cajita-enunciado-pregunta,
+#pregunta.cajita-enunciado-pregunta,
+.cajita-enunciado-pregunta {
+    display: inline-block !important;
+    background: #eceaff !important;
+    color: #5e54eb !important;
+    border: 2px dashed #6459e8 !important;
+    border-radius: 20px !important;
+    padding: 18px 28px !important;
+    margin: 0 auto !important;
+    max-width: 720px;
+    width: fit-content !important;
+    font-size: 20.5px;
+    font-weight: 800;
+    line-height: 1.55;
+    letter-spacing: normal;
+    text-align: center !important;
+    box-shadow: 0 6px 16px rgba(100, 89, 232, 0.1);
+    box-sizing: border-box;
+}
+
+/* Variante para término corto como ___aca */
+#vistaActividadModulo .tarjeta #pregunta.cajita-enunciado-pregunta.es-termino-corto,
+.tarjeta #pregunta.cajita-enunciado-pregunta.es-termino-corto,
+#pregunta.cajita-enunciado-pregunta.es-termino-corto,
+.cajita-enunciado-pregunta.es-termino-corto {
+    padding: 10px 30px !important;
+    font-size: 32px !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px !important;
+}
+
+#vistaActividadModulo .tarjeta .definicion-debajo-cajita,
+.tarjeta .definicion-debajo-cajita,
+.definicion-debajo-cajita {
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 600;
+    font-style: italic;
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.45;
+}
+
+.zona-escritura-respuesta {
+    max-width: 680px;
+    margin: 4px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.label-escritura-respuesta {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #5e54eb;
+}
+
+.input-frase-corregida {
+    width: 100%;
+    min-height: 92px;
+    border: 3px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 14px 18px;
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #ffffff;
+    resize: vertical;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.input-frase-corregida:focus {
+    border-color: #6459e8;
+    box-shadow: 0 0 0 4px rgba(100, 89, 232, 0.18);
+}
+
+.input-frase-corregida.estado-correcto {
+    border-color: #22c55e;
+    background: #f0fdf4;
+}
+
+.input-frase-corregida.estado-incorrecto {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+/* Fichas estilo [ BO ] vs. [ VO ] */
+.contenedor-fichas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.opcion.ficha-silaba {
+    min-width: 150px;
+    padding: 18px 34px;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    border-radius: 22px;
+    text-align: center;
+}
+
+/* Bloque de frase correcta e imagen educativa en el panel de resultado */
+.frase-correcta-destacada {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid #6459e8;
+    color: #0f172a;
+    font-size: 15.5px;
+    line-height: 1.5;
+}
+
+.imagen-retroalimentacion-box {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.imagen-retroalimentacion-box img {
+    max-width: 100%;
+    max-height: 230px;
+    border-radius: 18px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 8px 20px rgba(30, 27, 75, 0.16);
+    object-fit: contain;
+    background: #ffffff;
+}
+
+@media (max-width: 720px) {
+    .vista-intro-modulo {
+        margin: 20px auto 40px;
+        padding: 0 16px;
+    }
+
+    .intro-cabecera-pildora {
+        padding: 12px 20px;
+        border-radius: 24px;
+    }
+
+    .intro-cabecera-pildora h1 {
+        font-size: 19px;
+    }
+
+    .card-explicacion-letra {
+        padding: 22px 20px;
+        border-radius: 24px;
+    }
+
+    .encabezado-letra-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .titulos-letra-card h2 {
+        font-size: 20px;
+    }
+
+    .bloque-info-letra {
+        padding: 16px 18px;
+    }
+
+    .bloque-info-letra p {
+        font-size: 15.5px;
+        text-align: left;
+    }
+
+    #vistaActividadModulo .tarjeta #pregunta.cajita-enunciado-pregunta,
+    .tarjeta #pregunta.cajita-enunciado-pregunta,
+    #pregunta.cajita-enunciado-pregunta,
+    .cajita-enunciado-pregunta {
+        font-size: 17.5px !important;
+        padding: 14px 18px !important;
+    }
+
+    #vistaActividadModulo .tarjeta #pregunta.cajita-enunciado-pregunta.es-termino-corto,
+    .tarjeta #pregunta.cajita-enunciado-pregunta.es-termino-corto,
+    #pregunta.cajita-enunciado-pregunta.es-termino-corto,
+    .cajita-enunciado-pregunta.es-termino-corto {
+        font-size: 26px !important;
+        padding: 8px 22px !important;
+    }
+
+    #vistaActividadModulo .tarjeta .definicion-debajo-cajita,
+    .tarjeta .definicion-debajo-cajita,
+    .definicion-debajo-cajita {
+        font-size: 16px;
+    }
+
+    .btn-paso-anterior,
+    .btn-paso-siguiente,
+    .btn-iniciar-modulo {
+        width: 100%;
+        justify-content: center;
+        padding: 15px 22px;
+        font-size: 17.5px;
+    }
+}
+
+/* Emblemas adicionales para S y Z y banner introductorio de tríada/grupo */
+.emblema-letra.emblema-s {
+    background: linear-gradient(135deg, #5e54eb 0%, #fa898b 100%);
+    color: #ffffff;
+}
+
+.emblema-letra.emblema-z {
+    background: linear-gradient(135deg, #4338ca 0%, #bfe018 100%);
+    color: #ffffff;
+}
+
+.banner-contexto-modulo {
+    background: #eceaff;
+    border: 2px dashed #6459e8;
+    border-radius: 24px;
+    padding: 18px 24px;
+    margin-bottom: 22px;
+    color: #1e1b4b;
+    box-shadow: 0 8px 20px rgba(100, 89, 232, 0.12);
+}
+
+.banner-contexto-modulo h2 {
+    color: #5e54eb;
+    font-size: 19px;
+    font-weight: 900;
+    margin-bottom: 6px;
+}
+
+.banner-contexto-modulo p {
+    color: #1e293b;
+    font-size: 15.8px;
+    line-height: 1.6;
+    font-weight: 500;
+    text-align: justify;
+}
+
+
+/* ==========================================================================
+   VIDEO EXPLICATIVO DE YOUTUBE EN EL PASO FINAL DE CADA MÓDULO
+   ========================================================================== */
+.bloque-video-modulo {
+    margin-top: 22px;
+    background: linear-gradient(135deg, #f5f4ff 0%, #eceaff 100%);
+    border: 2px solid rgba(100, 89, 232, 0.28);
+    border-radius: 24px;
+    padding: 20px 24px 24px;
+    box-shadow: 0 8px 20px rgba(100, 89, 232, 0.1);
+}
+
+.video-modulo-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.video-modulo-titulo-grupo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.video-modulo-icono {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: #6459e8;
+    color: #e0fe52;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.video-modulo-cabecera h3 {
+    color: #1e1b4b;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.video-modulo-subtitulo {
+    color: #475569;
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 2px 0 0;
+}
+
+.video-modulo-enlace-externo {
+    text-decoration: none;
+    background: #ffffff;
+    color: #5e54eb;
+    border: 2px solid rgba(100, 89, 232, 0.35);
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.video-modulo-enlace-externo:hover {
+    background: #6459e8;
+    color: #ffffff;
+    border-color: #6459e8;
+}
+
+.video-responsive-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 10px 26px rgba(30, 27, 75, 0.18);
+    background: #0f172a;
+}
+
+.video-responsive-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 720px) {
+    .bloque-video-modulo {
+        padding: 16px 16px 18px;
+        border-radius: 20px;
+    }
+
+    .video-modulo-cabecera h3 {
+        font-size: 16.5px;
+    }
+}
