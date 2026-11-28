@@ -157,7 +157,7 @@ const bancoActividadesBV = [
             },
             {
                 id: "vienes_trampa",
-                imagen: "VIENES.png",
+                imagen: "VIENES.PNG",
                 tarjeta: "[ VIENES ]",
                 esCorrecta: false,
                 mensaje: "Consejo 💡: ¡Caíste en la trampa! En el dibujo hay un tesoro (riquezas o propiedades), y eso se escribe con B (bienes, del latín bene). Vienes con V es la conjugación del verbo venir (tú vienes)."
