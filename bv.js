@@ -77,7 +77,7 @@ const bancoActividadesBV = [
         tipo: "fichas",
         tituloConsigna: "ACTIVIDAD VISUAL: «EMPAREJA EL SIGNIFICADO»",
         subconsigna: "Observa la imagen y selecciona la ficha que completa la palabra correcta:",
-        imagenEnunciado: "BELLO VELLO.PNG",
+        imagenEnunciado: "BELLO VELLO.png",
         altImagenEnunciado: "Diferencia entre bello con B y vello con V",
         pregunta: "«La piel del durazno está cubierta por un suave ___ELLO natural.»",
         opciones: ["[ V ]", "[ B ]"],
