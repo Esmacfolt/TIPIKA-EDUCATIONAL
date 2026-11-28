@@ -112,21 +112,21 @@ const bancoActividadesBV = [
         items: [
             {
                 id: "bienes",
-                imagen: "BIENES.PNG",
+                imagen: "BIENES.png",
                 tarjeta: "[ BIENES ]",
                 esCorrecta: true,
                 mensaje: "Tarjeta ganadora: ✅ ¡Exacto! Bienes (con B, de bien) se refiere a propiedades, casas, dinero o patrimonios."
             },
             {
                 id: "burbuja",
-                imagen: "BURBUJA.PNG",
+                imagen: "BURBUJA.png",
                 tarjeta: "[ BURBUJA ]",
                 esCorrecta: true,
                 mensaje: "Tarjeta ganadora: ✅ ¡Muy bien! Burbuja se escribe siempre con B (comienza con la sílaba bu-, regla fija del uso de la B)."
             },
             {
                 id: "votar_trampa",
-                imagen: "VOTAR.PNG",
+                imagen: "VOTAR.png",
                 tarjeta: "[ VOTAR ]",
                 esCorrecta: false,
                 mensaje: "Consejo de aprendizaje 💡: ¡Casi! En el dibujo alguien está tirando basura, y esa acción se escribe con B (botar). Votar con V es únicamente para elecciones."
@@ -143,21 +143,21 @@ const bancoActividadesBV = [
         items: [
             {
                 id: "vaca",
-                imagen: "VACA.PNG",
+                imagen: "VACA.png",
                 tarjeta: "[ VACA ]",
                 esCorrecta: true,
                 mensaje: "Tarjeta ganadora: ✅ ¡Exacto! Vaca (con V, del latín vacca) designa al animal mamífero rumiante que produce leche. (Si se escribiera con B, «baca», significaría el portaequipajes del techo de un automóvil)."
             },
             {
                 id: "lluvia",
-                imagen: "LLUVIA.PNG",
+                imagen: "LLUVIA.png",
                 tarjeta: "[ LLUVIA ]",
                 esCorrecta: true,
                 mensaje: "Tarjeta ganadora: ✅ ¡Muy bien! Se escribe siempre V después de las sílabas iniciales lla-, lle-, llo-, llu- (llave, llevar, llovizna, lluvia)."
             },
             {
                 id: "vienes_trampa",
-                imagen: "VIENES.PNG",
+                imagen: "VIENES.png",
                 tarjeta: "[ VIENES ]",
                 esCorrecta: false,
                 mensaje: "Consejo 💡: ¡Caíste en la trampa! En el dibujo hay un tesoro (riquezas o propiedades), y eso se escribe con B (bienes, del latín bene). Vienes con V es la conjugación del verbo venir (tú vienes)."
